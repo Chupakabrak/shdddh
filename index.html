@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Mozaic</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mozaic"><meta name="theme-color" content="#1d1d1f">
+<link rel="manifest" href="data:application/manifest+json;base64,eyJuYW1lIjoiTW96YWljIiwic2hvcnRfbmFtZSI6Ik1vemFpYyIsImRpc3BsYXkiOiJmdWxsc2NyZWVuIiwiYmFja2dyb3VuZF9jb2xvciI6IiMxZDFkMWYiLCJ0aGVtZV9jb2xvciI6IiMxZDFkMWYiLCJzdGFydF91cmwiOiIuIiwiaWNvbnMiOlt7InNyYyI6ImRhdGE6aW1hZ2Uvc3ZnK3htbDtiYXNlNjQsUEhOMlp5QjRiV3h1Y3owaWFIUjBjRG92TDNkM2R5NTNNeTV2Y21jdk1qQXdNQzl6ZG1jaUlIWnBaWGRDYjNnOUlqQWdNQ0F4T1RJZ01Ua3lJajQ4Y21WamRDQjNhV1IwYUQwaU1Ua3lJaUJvWldsbmFIUTlJakU1TWlJZ2NuZzlJalF3SWlCbWFXeHNQU0lqTVdReFpERm1JaTgrUEhKbFkzUWdlRDBpTWpRaUlIazlJakkwSWlCM2FXUjBhRDBpTXpJaUlHaGxhV2RvZEQwaU16SWlJSEo0UFNJMElpQm1hV3hzUFNKb2Myd29NQ3cwTlNVc016VWxLU0l2UGp4eVpXTjBJSGc5SWpZd0lpQjVQU0l5TkNJZ2QybGtkR2c5SWpNeUlpQm9aV2xuYUhROUlqTXlJaUJ5ZUQwaU5DSWdabWxzYkQwaWFITnNLRFF3TERRMUpTdzBOQ1VwSWk4K1BISmxZM1FnZUQwaU9UWWlJSGs5SWpJMElpQjNhV1IwYUQwaU16SWlJR2hsYVdkb2REMGlNeklpSUhKNFBTSTBJaUJtYVd4c1BTSm9jMndvT0RBc05EVWxMRFV6SlNraUx6NDhjbVZqZENCNFBTSXhNeklpSUhrOUlqSTBJaUIzYVdSMGFEMGlNeklpSUdobGFXZG9kRDBpTXpJaUlISjRQU0kwSWlCbWFXeHNQU0pvYzJ3b01USXdMRFExSlN3Mk1pVXBJaTgrUEhKbFkzUWdlRDBpTWpRaUlIazlJall3SWlCM2FXUjBhRDBpTXpJaUlHaGxhV2RvZEQwaU16SWlJSEo0UFNJMElpQm1hV3hzUFNKb2Myd29NalVzTkRVbExEUTBKU2tpTHo0OGNtVmpkQ0I0UFNJMk1DSWdlVDBpTmpBaUlIZHBaSFJvUFNJek1pSWdhR1ZwWjJoMFBTSXpNaUlnY25nOUlqUWlJR1pwYkd3OUltaHpiQ2cyTlN3ME5TVXNOVE1sS1NJdlBqeHlaV04wSUhnOUlqazJJaUI1UFNJMk1DSWdkMmxrZEdnOUlqTXlJaUJvWldsbmFIUTlJak15SWlCeWVEMGlOQ0lnWm1sc2JEMGlhSE5zS0RFd05TdzBOU1VzTmpJbEtTSXZQanh5WldOMElIZzlJakV6TWlJZ2VUMGlOakFpSUhkcFpIUm9QU0l6TWlJZ2FHVnBaMmgwUFNJek1pSWdjbmc5SWpRaUlHWnBiR3c5SW1oemJDZ3hORFVzTkRVbExEY3hKU2tpTHo0OGNtVmpkQ0I0UFNJeU5DSWdlVDBpT1RZaUlIZHBaSFJvUFNJek1pSWdhR1ZwWjJoMFBTSXpNaUlnY25nOUlqUWlJR1pwYkd3OUltaHpiQ2cxTUN3ME5TVXNOVE1sS1NJdlBqeHlaV04wSUhnOUlqWXdJaUI1UFNJNU5pSWdkMmxrZEdnOUlqTXlJaUJvWldsbmFIUTlJak15SWlCeWVEMGlOQ0lnWm1sc2JEMGlhSE5zS0Rrd0xEUTFKU3cyTWlVcElpOCtQSEpsWTNRZ2VEMGlPVFlpSUhrOUlqazJJaUIzYVdSMGFEMGlNeklpSUdobGFXZG9kRDBpTXpJaUlISjRQU0kwSWlCbWFXeHNQU0pvYzJ3b01UTXdMRFExSlN3M01TVXBJaTgrUEhKbFkzUWdlRDBpTVRNeUlpQjVQU0k1TmlJZ2QybGtkR2c5SWpNeUlpQm9aV2xuYUhROUlqTXlJaUJ5ZUQwaU5DSWdabWxzYkQwaWFITnNLREUzTUN3ME5TVXNOREFsS1NJdlBqeHlaV04wSUhnOUlqSTBJaUI1UFNJeE16SWlJSGRwWkhSb1BTSXpNaUlnYUdWcFoyaDBQU0l6TWlJZ2NuZzlJalFpSUdacGJHdzlJbWh6YkNnM05TdzBOU1VzTmpJbEtTSXZQanh5WldOMElIZzlJall3SWlCNVBTSXhNeklpSUhkcFpIUm9QU0l6TWlJZ2FHVnBaMmgwUFNJek1pSWdjbmc5SWpRaUlHWnBiR3c5SW1oemJDZ3hNVFVzTkRVbExEY3hKU2tpTHo0OGNtVmpkQ0I0UFNJNU5pSWdlVDBpTVRNeUlpQjNhV1IwYUQwaU16SWlJR2hsYVdkb2REMGlNeklpSUhKNFBTSTBJaUJtYVd4c1BTSm9jMndvTVRVMUxEUTFKU3cwTUNVcElpOCtQSEpsWTNRZ2VEMGlNVE15SWlCNVBTSXhNeklpSUhkcFpIUm9QU0l6TWlJZ2FHVnBaMmgwUFNJek1pSWdjbmc5SWpRaUlHWnBiR3c5SW1oemJDZ3hPVFVzTkRVbExEUTVKU2tpTHo0OEwzTjJaejQ9Iiwic2l6ZXMiOiIxOTJ4MTkyIiwidHlwZSI6ImltYWdlL3N2Zyt4bWwifV19"><link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj48cmVjdCB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgcng9IjQwIiBmaWxsPSIjMWQxZDFmIi8+PHJlY3QgeD0iMjQiIHk9IjI0IiB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHJ4PSI0IiBmaWxsPSJoc2woMCw0NSUsMzUlKSIvPjxyZWN0IHg9IjYwIiB5PSIyNCIgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNCIgZmlsbD0iaHNsKDQwLDQ1JSw0NCUpIi8+PHJlY3QgeD0iOTYiIHk9IjI0IiB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHJ4PSI0IiBmaWxsPSJoc2woODAsNDUlLDUzJSkiLz48cmVjdCB4PSIxMzIiIHk9IjI0IiB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHJ4PSI0IiBmaWxsPSJoc2woMTIwLDQ1JSw2MiUpIi8+PHJlY3QgeD0iMjQiIHk9IjYwIiB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHJ4PSI0IiBmaWxsPSJoc2woMjUsNDUlLDQ0JSkiLz48cmVjdCB4PSI2MCIgeT0iNjAiIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgcng9IjQiIGZpbGw9ImhzbCg2NSw0NSUsNTMlKSIvPjxyZWN0IHg9Ijk2IiB5PSI2MCIgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNCIgZmlsbD0iaHNsKDEwNSw0NSUsNjIlKSIvPjxyZWN0IHg9IjEzMiIgeT0iNjAiIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgcng9IjQiIGZpbGw9ImhzbCgxNDUsNDUlLDcxJSkiLz48cmVjdCB4PSIyNCIgeT0iOTYiIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgcng9IjQiIGZpbGw9ImhzbCg1MCw0NSUsNTMlKSIvPjxyZWN0IHg9IjYwIiB5PSI5NiIgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNCIgZmlsbD0iaHNsKDkwLDQ1JSw2MiUpIi8+PHJlY3QgeD0iOTYiIHk9Ijk2IiB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHJ4PSI0IiBmaWxsPSJoc2woMTMwLDQ1JSw3MSUpIi8+PHJlY3QgeD0iMTMyIiB5PSI5NiIgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNCIgZmlsbD0iaHNsKDE3MCw0NSUsNDAlKSIvPjxyZWN0IHg9IjI0IiB5PSIxMzIiIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgcng9IjQiIGZpbGw9ImhzbCg3NSw0NSUsNjIlKSIvPjxyZWN0IHg9IjYwIiB5PSIxMzIiIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgcng9IjQiIGZpbGw9ImhzbCgxMTUsNDUlLDcxJSkiLz48cmVjdCB4PSI5NiIgeT0iMTMyIiB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHJ4PSI0IiBmaWxsPSJoc2woMTU1LDQ1JSw0MCUpIi8+PHJlY3QgeD0iMTMyIiB5PSIxMzIiIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgcng9IjQiIGZpbGw9ImhzbCgxOTUsNDUlLDQ5JSkiLz48L3N2Zz4="><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj48cmVjdCB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgcng9IjQwIiBmaWxsPSIjMWQxZDFmIi8+PHJlY3QgeD0iMjQiIHk9IjI0IiB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHJ4PSI0IiBmaWxsPSJoc2woMCw0NSUsMzUlKSIvPjxyZWN0IHg9IjYwIiB5PSIyNCIgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNCIgZmlsbD0iaHNsKDQwLDQ1JSw0NCUpIi8+PHJlY3QgeD0iOTYiIHk9IjI0IiB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHJ4PSI0IiBmaWxsPSJoc2woODAsNDUlLDUzJSkiLz48cmVjdCB4PSIxMzIiIHk9IjI0IiB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHJ4PSI0IiBmaWxsPSJoc2woMTIwLDQ1JSw2MiUpIi8+PHJlY3QgeD0iMjQiIHk9IjYwIiB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHJ4PSI0IiBmaWxsPSJoc2woMjUsNDUlLDQ0JSkiLz48cmVjdCB4PSI2MCIgeT0iNjAiIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgcng9IjQiIGZpbGw9ImhzbCg2NSw0NSUsNTMlKSIvPjxyZWN0IHg9Ijk2IiB5PSI2MCIgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNCIgZmlsbD0iaHNsKDEwNSw0NSUsNjIlKSIvPjxyZWN0IHg9IjEzMiIgeT0iNjAiIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgcng9IjQiIGZpbGw9ImhzbCgxNDUsNDUlLDcxJSkiLz48cmVjdCB4PSIyNCIgeT0iOTYiIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgcng9IjQiIGZpbGw9ImhzbCg1MCw0NSUsNTMlKSIvPjxyZWN0IHg9IjYwIiB5PSI5NiIgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNCIgZmlsbD0iaHNsKDkwLDQ1JSw2MiUpIi8+PHJlY3QgeD0iOTYiIHk9Ijk2IiB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHJ4PSI0IiBmaWxsPSJoc2woMTMwLDQ1JSw3MSUpIi8+PHJlY3QgeD0iMTMyIiB5PSI5NiIgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNCIgZmlsbD0iaHNsKDE3MCw0NSUsNDAlKSIvPjxyZWN0IHg9IjI0IiB5PSIxMzIiIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgcng9IjQiIGZpbGw9ImhzbCg3NSw0NSUsNjIlKSIvPjxyZWN0IHg9IjYwIiB5PSIxMzIiIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgcng9IjQiIGZpbGw9ImhzbCgxMTUsNDUlLDcxJSkiLz48cmVjdCB4PSI5NiIgeT0iMTMyIiB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHJ4PSI0IiBmaWxsPSJoc2woMTU1LDQ1JSw0MCUpIi8+PHJlY3QgeD0iMTMyIiB5PSIxMzIiIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgcng9IjQiIGZpbGw9ImhzbCgxOTUsNDUlLDQ5JSkiLz48L3N2Zz4=">
+<style>html,body{margin:0;height:100%;background:#1d1d1f;color:#eee;font-family:system-ui,sans-serif}
+#land{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px}
+#land h1{margin:0;font-size:2rem}#land p{margin:0;color:#aaa;max-width:320px;font-size:.95rem;line-height:1.45}
+#land button{font:700 1.1rem system-ui;padding:14px 34px;border-radius:30px;border:0;background:#fff;color:#111}
+body.moz-on{overflow:hidden}
+#mozOv{position:fixed;inset:0;z-index:9999;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Roboto,Arial,sans-serif;--bg:#fff;--gbg:#f2f2f7;--fg:#000;--sec:#8e8e93;--bar:rgba(249,249,249,.94);--sep:#d1d1d6;--acc:#007aff;--note:#d9a300}
+#mozOv.mz-dark{--bg:#000;--gbg:#000;--fg:#fff;--bar:rgba(28,28,30,.94);--sep:#38383a;--acc:#0a84ff;--note:#ffd60a}
+#mozOv.mz-and{font-family:Roboto,"Google Sans",Arial,sans-serif;--acc:#1a73e8;--note:#1a73e8;--gbg:#fff}
+#mozOv.mz-and.mz-dark{--bg:#121212;--gbg:#121212;--bar:#1f1f1f;--acc:#8ab4f8;--note:#8ab4f8}
+#mozOv *{box-sizing:border-box}
+#mozOv [hidden]{display:none!important}
+#mozOv button{font-family:inherit;cursor:pointer}
+#mozOv input[type=text],#mozOv textarea{-webkit-user-select:text;user-select:text}
+#mozOv .mz-scr{position:absolute;inset:0;background:var(--bg);color:var(--fg);overflow:hidden}
+#mozOv #mzHome{background:#000;color:#fff}
+#mozOv .mz-wall{position:absolute;inset:0;background:linear-gradient(160deg,#3a5fcf,#7b3fb5 55%,#e05a8c)}
+#mozOv .mz-wall.img{background-size:cover;background-position:center}
+#mozOv .mz-apps{position:absolute;left:0;right:0;top:calc(62px + env(safe-area-inset-top));display:grid;grid-template-columns:repeat(4,1fr);gap:22px 0;padding:0 12px;justify-items:center}
+#mozOv .mz-app{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:5px;color:#fff;font:500 11px/1.1 inherit;width:72px;padding:0;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+#mozOv .mz-ic{width:58px;height:58px;border-radius:14px;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+#mozOv .mz-ic svg{width:100%;height:100%}
+#mozOv .mz-cal{display:flex;flex-direction:column;align-items:center;line-height:1;color:#000;text-shadow:none}
+#mozOv .mz-cal b{color:#ff3b30;font-size:10px;margin-bottom:1px}#mozOv .mz-cal span{font-size:30px;font-weight:300}
+#mozOv .mz-dock{position:absolute;left:12px;right:12px;bottom:calc(30px + env(safe-area-inset-bottom));height:84px;border-radius:30px;background:rgba(255,255,255,.25);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);display:flex;justify-content:space-around;align-items:center}
+#mozOv .mz-sbar{position:absolute;top:0;left:0;right:0;height:44px;padding:env(safe-area-inset-top) 30px 0;display:flex;justify-content:space-between;align-items:center;z-index:5;pointer-events:none;font:600 15px inherit;color:var(--fg)}
+#mozOv.mz-homeon .mz-sbar{color:#fff}
+#mozOv .mz-sr{display:flex;gap:6px;align-items:center}
+#mozOv .mz-sig{width:17px;height:11px;background:linear-gradient(90deg,currentColor 3px,transparent 3px 5px,currentColor 5px 8px,transparent 8px 10px,currentColor 10px 13px,transparent 13px 15px,currentColor 15px 17px);clip-path:polygon(0 100%,0 70%,25% 70%,25% 45%,50% 45%,50% 20%,75% 20%,75% 0,100% 0,100% 100%)}
+#mozOv .mz-bat{width:25px;height:12px;border:1.5px solid currentColor;border-radius:4px;position:relative;opacity:.9}#mozOv .mz-bat::after{content:"";position:absolute;inset:1.5px 5px 1.5px 1.5px;background:currentColor;border-radius:2px}
+#mozOv .mz-hbar{position:absolute;left:0;right:0;bottom:0;height:34px;padding:0 0 env(safe-area-inset-bottom);z-index:6;background:none;border:0;display:flex;align-items:flex-end;justify-content:center;-webkit-tap-highlight-color:transparent}
+#mozOv .mz-hbar i{display:block;width:134px;height:5px;border-radius:3px;background:var(--fg);margin-bottom:8px}#mozOv .mz-hbar.lt i{background:#fff}
+#mozOv .mz-hot{position:absolute;width:72px;height:34px;background:transparent;border:0;z-index:7;padding:0;cursor:default;-webkit-tap-highlight-color:transparent}
+#mozOv .mz-tl{top:0;left:0}#mozOv .mz-tr{top:0;right:0}#mozOv .mz-bl{bottom:0;left:0}#mozOv .mz-br{bottom:0;right:0}
+#mozOv .mz-peek{position:absolute;top:7px;left:50%;transform:translateX(-50%);display:flex;gap:4px;z-index:8;pointer-events:none}
+#mozOv .mz-peek i{width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.4}
+#mozOv .mz-sec{position:absolute;left:50%;top:50px;transform:translateX(-50%);z-index:9;display:flex;gap:6px;background:var(--bar);padding:6px;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.25);width:min(86vw,380px)}
+#mozOv .mz-sec input{flex:1;min-width:0;font-size:16px;padding:8px 10px;border-radius:8px;border:1px solid var(--sep);background:var(--bg);color:var(--fg)}
+#mozOv .mz-sec button{border:0;border-radius:8px;background:var(--acc);color:#fff;font-weight:700;padding:0 14px}
+/* Notes */
+#mozOv #mzNotes,#mozOv #mzEdit{background:var(--gbg)}
+#mozOv #mzEdit{background:var(--bg)}
+#mozOv .mz-ntop{display:flex;justify-content:space-between;align-items:center;padding:calc(48px + env(safe-area-inset-top)) 16px 8px}
+#mozOv .mz-link{color:var(--note);font-size:17px;background:none;border:0;padding:0}#mozOv .mz-link.b{font-weight:600}
+#mozOv #mzNotes h1{font-size:34px;margin:4px 16px 8px}
+#mozOv .mz-nsearch{margin:0 16px 10px;padding:8px 12px;border-radius:10px;background:rgba(120,120,128,.16);color:var(--sec)}
+#mozOv .mz-ngroup{font:600 13px inherit;color:var(--sec);margin:10px 18px 4px}
+#mozOv .mz-nlist{margin:0 16px;background:var(--bg);border-radius:10px;overflow:hidden}
+#mozOv .mz-nrow{padding:9px 16px;border-bottom:.5px solid var(--sep);display:flex;flex-direction:column;gap:2px}
+#mozOv .mz-nrow b{font-size:16px;font-weight:600}#mozOv .mz-nrow span{font-size:14px;color:var(--sec)}
+#mozOv .mz-nbot{position:absolute;left:0;right:0;bottom:0;height:calc(54px + 34px);background:var(--bar);display:flex;justify-content:center;padding-top:14px;font-size:12px;color:var(--sec);border-top:.5px solid var(--sep)}
+#mozOv .mz-nbot button{position:absolute;right:20px;top:8px;color:var(--note);width:32px;height:32px;background:none;border:0;padding:0}
+#mozOv .mz-nbot svg{width:28px;height:28px}
+#mozOv .mz-edate{text-align:center;color:var(--sec);font-size:12px;margin:8px 0}
+#mozOv #mzTa{display:block;width:100%;height:55%;border:0;outline:0;background:transparent;color:var(--fg);padding:8px 20px;font:500 20px/1.35 inherit;resize:none}
+/* galerie */
+#mozOv .mz-gscroll{position:absolute;inset:0;overflow-y:auto;padding:calc(46px + env(safe-area-inset-top)) 0 calc(130px + env(safe-area-inset-bottom));touch-action:pan-y;-webkit-overflow-scrolling:touch}
+#mozOv .mz-gtitle{display:flex;justify-content:space-between;align-items:baseline;padding:6px 16px 10px}#mozOv .mz-gtitle b{font-size:30px}
+#mozOv .mz-grid{display:grid;gap:2px}#mozOv .mz-grid.ios{grid-template-columns:repeat(4,1fr)}#mozOv .mz-grid.and{grid-template-columns:repeat(3,1fr)}
+#mozOv .mz-gc{aspect-ratio:1;padding:0;border:0;background:#888;display:block;position:relative;overflow:hidden;-webkit-tap-highlight-color:transparent}
+#mozOv .mz-gc canvas{position:absolute;inset:0;width:100%;height:100%}
+#mozOv .mz-gempty{text-align:center;color:var(--sec);padding:80px 20px}
+#mozOv .mz-gsearch{margin:0 12px 6px;height:48px;border-radius:24px;background:rgba(120,120,128,.14);display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 18px;color:var(--sec)}
+#mozOv .mz-av{width:32px;height:32px;border-radius:50%;background:#7b1fa2;color:#fff;font-style:normal;display:flex;align-items:center;justify-content:center}
+#mozOv .mz-gday{padding:12px 16px 6px;font-weight:600}
+#mozOv .mz-seg{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom));display:flex;background:rgba(120,120,128,.2);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:10px;padding:2px;font-size:13px}
+#mozOv .mz-seg span,#mozOv .mz-seg b{padding:5px 12px;border-radius:8px;font-weight:500}#mozOv .mz-seg b{background:var(--bg);box-shadow:0 1px 3px rgba(0,0,0,.2)}
+#mozOv .mz-tabs{position:absolute;left:0;right:0;bottom:calc(30px + env(safe-area-inset-bottom));height:54px;background:var(--bar);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);display:flex;justify-content:space-around;align-items:center;border-top:.5px solid var(--sep)}
+#mozOv .mz-tabs div{display:flex;flex-direction:column;align-items:center;font-size:10px;color:var(--sec);gap:1px}#mozOv .mz-tabs .on{color:var(--acc)}#mozOv .mz-tabs svg{width:26px;height:26px}
+/* visionneuse */
+#mozOv .mz-view{background:var(--bg)}
+#mozOv #mzC{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+#mozOv .mz-vtop{position:absolute;left:0;right:0;top:0;padding:calc(44px + env(safe-area-inset-top)) 12px 8px;display:flex;justify-content:space-between;align-items:center;background:var(--bar);transition:opacity .2s;z-index:2}
+#mozOv .mz-vb{background:none;border:0;color:var(--acc);font-size:34px;line-height:1;padding:0 8px}#mozOv .mz-vb::before{content:"‹"}
+#mozOv #mzVDate{text-align:center;line-height:1.15}#mozOv #mzVDate b{display:block;font-size:14px}#mozOv #mzVDate small{font-size:11px;color:var(--sec)}
+#mozOv .mz-vr{color:var(--acc);font-size:17px;padding-right:6px}#mozOv.mz-and .mz-vr{visibility:hidden}
+#mozOv .mz-vbot{position:absolute;left:0;right:0;bottom:0;height:calc(54px + 34px);background:var(--bar);display:flex;justify-content:space-around;align-items:flex-start;padding-top:14px;transition:opacity .2s;z-index:2}
+#mozOv .mz-vbot i{width:24px;height:24px;border:2px solid var(--acc);border-radius:6px}
+#mozOv .off{opacity:0;pointer-events:none}
+#mozOv .mz-slide{position:absolute;right:0;top:18%;bottom:18%;width:38px;z-index:3;touch-action:none}
+/* réglages */
+#mozOv .mz-menu{position:absolute;inset:0;z-index:10;background:rgba(0,0,0,.45);display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;touch-action:pan-y;padding:calc(14px + env(safe-area-inset-top)) 12px calc(14px + env(safe-area-inset-bottom))}
+#mozOv .mz-panel{background:#fbfaf6;color:#1d1d1d;border-radius:18px;padding:16px;width:100%;max-width:480px;display:flex;flex-direction:column;gap:12px;box-shadow:0 18px 50px rgba(0,0,0,.4);font-family:system-ui,sans-serif}
+#mozOv .mz-panel h2{margin:0;font-size:1.15rem}
+#mozOv .mz-lb{font:700 .74rem system-ui,sans-serif;color:#6b665c;text-transform:uppercase;letter-spacing:.05em}
+#mozOv .mz-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#mozOv .mz-row button,#mozOv .mz-act button{min-height:40px;padding:0 14px;border-radius:20px;border:2px solid #d4cdbf;background:#fff;font:700 .95rem system-ui,sans-serif;color:#3a3a3a}
+#mozOv .mz-row button[aria-pressed="true"]{background:#2b2b2b;border-color:#2b2b2b;color:#fff}
+#mozOv .mz-row button.q,#mozOv .mz-act .q{border-color:#e0b4b4;color:#a33}
+#mozOv .mz-row input[type=text]{height:40px;border:2px solid #d4cdbf;border-radius:10px;padding:0 10px;font-size:16px;background:#fff;color:#111}
+#mozOv .mz-pick{display:flex;gap:4px;overflow-x:auto;padding:2px;max-width:100%}
+#mozOv .mz-pick button{flex:0 0 auto;width:48px;height:64px;padding:0;border:2px solid transparent;border-radius:4px;background:#ccc}
+#mozOv .mz-pick button[aria-pressed="true"]{border-color:#e0a800;outline:2px solid #e0a800}
+#mozOv .mz-pick canvas{width:100%;height:100%;display:block}
+#mozOv .mz-sel{font-size:.9rem;color:#555}
+#mozOv .mz-help{margin:0;font-size:.85rem;color:#666;line-height:1.45}
+#mozOv .mz-act{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap}
+#mozOv .mz-act .ok{background:#2b2b2b;border-color:#2b2b2b;color:#fff}
+/* ===== Interface Android ===== */
+#mozOv.mz-and{--bar:rgba(255,255,255,.96);--sec:#5f6368;--sep:#e0e0e0;--pill:#fff;--fg:#202124;--gbg:#fff}
+#mozOv.mz-and.mz-dark{--bg:#131314;--gbg:#131314;--fg:#e3e3e3;--bar:rgba(30,31,32,.97);--sec:#9aa0a6;--sep:#3c4043;--pill:#131314}
+#mozOv.mz-and .mz-wall:not(.img){background:linear-gradient(175deg,#1b3a57 0%,#2d6a8f 38%,#6fa9a3 70%,#d9b88c 100%)}
+#mozOv .mz-ahome{position:absolute;inset:0;color:#fff;font-family:"Google Sans",Roboto,Arial,sans-serif}
+#mozOv .mz-glance{position:absolute;left:24px;top:calc(76px + env(safe-area-inset-top));display:flex;flex-direction:column;gap:2px;text-shadow:0 1px 4px rgba(0,0,0,.35)}
+#mozOv .mz-glance b{font-size:30px;font-weight:400;letter-spacing:-.2px}
+#mozOv .mz-glance span{display:flex;align-items:center;gap:6px;font-size:16px;font-weight:500;opacity:.95}
+#mozOv .mz-glance svg{width:22px;height:22px}
+#mozOv .mz-aapps{position:absolute;left:0;right:0;bottom:calc(214px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,1fr);gap:18px 0;padding:0 6px;justify-items:center}
+#mozOv .mz-aapp{background:none;border:0;padding:0;color:#fff;display:flex;flex-direction:column;align-items:center;gap:6px;width:64px;font:400 11.5px/1.1 Roboto,Arial,sans-serif;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+#mozOv .mz-aapp span{max-width:68px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mozOv .mz-aic{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.28)}
+#mozOv .mz-aic svg{width:100%;height:100%}
+#mozOv .mz-adock{position:absolute;left:14px;right:14px;bottom:calc(98px + env(safe-area-inset-bottom));height:80px;border-radius:32px;background:rgba(255,255,255,.2);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);display:flex;justify-content:space-around;align-items:center}
+#mozOv .mz-adock .mz-aapp{width:auto}
+#mozOv .mz-asearch{position:absolute;left:14px;right:14px;bottom:calc(36px + env(safe-area-inset-bottom));height:52px;border-radius:26px;background:rgba(32,33,36,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);display:flex;align-items:center;gap:14px;padding:0 18px;color:#e8eaed}
+#mozOv .mz-asearch span{flex:1}#mozOv .mz-asearch svg{width:22px;height:22px}
+#mozOv .mz-g{font:700 24px/1 "Product Sans","Google Sans",Arial,sans-serif;background:conic-gradient(from -45deg,#ea4335 0 25%,#fbbc04 0 50%,#34a853 0 75%,#4285f4 0);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+/* barre d'état + nav */
+#mozOv.mz-and .mz-sbar{height:36px;padding:env(safe-area-inset-top) 22px 0 24px;font:500 14px Roboto,Arial,sans-serif}
+#mozOv.mz-and .mz-sbar::after{content:"";position:absolute;left:50%;top:10px;width:11px;height:11px;margin-left:-5px;border-radius:50%;background:#000;box-shadow:0 0 0 1.5px rgba(255,255,255,.12)}
+#mozOv.mz-and .mz-sig{width:14px;height:14px;background:currentColor;clip-path:polygon(100% 0,100% 100%,0 100%)}
+#mozOv.mz-and .mz-bat{width:11px;height:18px;border-radius:3px;border-width:1.6px}
+#mozOv.mz-and .mz-bat::after{inset:5px 1.5px 1.5px 1.5px;border-radius:1px}
+#mozOv.mz-and .mz-hbar i{width:108px;height:4px;margin-bottom:9px}
+#mozOv.mz-and .mz-peek{left:calc(50% + 22px)}
+/* Google Photos */
+#mozOv.mz-and .mz-gscroll{padding-top:calc(40px + env(safe-area-inset-top));background:var(--bg)}
+#mozOv.mz-and .mz-gsearch{margin:6px 14px 8px;height:52px;border-radius:26px;background:var(--bg);box-shadow:0 1px 3px rgba(60,64,67,.35);font-size:16px}
+#mozOv.mz-and.mz-dark .mz-gsearch{background:#1e1f20;box-shadow:none}
+#mozOv.mz-and .mz-av{width:34px;height:34px;background:#1a73e8;font:500 15px Roboto,Arial,sans-serif;font-style:normal}
+#mozOv.mz-and .mz-grid.and{gap:2px;padding:0 2px}
+#mozOv .mz-gh{grid-column:1/-1;padding:16px 12px 8px;font:500 15px "Google Sans",Roboto,Arial,sans-serif;color:var(--fg);display:flex;align-items:center;justify-content:space-between}
+#mozOv .mz-gh i{width:20px;height:20px;border-radius:50%;border:1.8px solid var(--sec);opacity:.0}
+#mozOv.mz-and .mz-gc{border-radius:0}
+#mozOv.mz-and .mz-tabs{bottom:0;height:calc(76px + env(safe-area-inset-bottom));padding-bottom:calc(8px + env(safe-area-inset-bottom));background:#f3f3f7;border-top:0;-webkit-backdrop-filter:none;backdrop-filter:none;justify-content:space-evenly;align-items:center}
+#mozOv.mz-and.mz-dark .mz-tabs{background:#1e1f20}
+#mozOv.mz-and .mz-tabs div{font:500 12px Roboto,Arial,sans-serif;color:var(--fg);gap:4px}
+#mozOv.mz-and .mz-tabs div em{display:flex;align-items:center;justify-content:center;width:64px;height:32px;border-radius:16px;font-style:normal;color:var(--sec)}
+#mozOv.mz-and .mz-tabs .on em{background:#d3e3fd;color:#041e49}#mozOv.mz-and.mz-dark .mz-tabs .on em{background:#004a77;color:#c2e7ff}
+#mozOv.mz-and .mz-tabs svg{width:24px;height:24px}
+#mozOv.mz-and .mz-tabs .on{--pill:#d3e3fd}#mozOv.mz-and.mz-dark .mz-tabs .on{--pill:#004a77}
+/* visionneuse Google Photos */
+#mozOv.mz-and .mz-vtop{padding:calc(36px + env(safe-area-inset-top)) 8px 6px;background:linear-gradient(var(--bg),rgba(255,255,255,0))}
+#mozOv.mz-and.mz-dark .mz-vtop{background:linear-gradient(#131314,rgba(19,19,20,0))}
+#mozOv.mz-and .mz-vb{padding:6px 8px;color:var(--fg);width:44px;height:44px}#mozOv.mz-and .mz-vb::before{content:none}
+#mozOv.mz-and .mz-vb svg,#mozOv.mz-and .mz-vr svg{width:24px;height:24px}
+#mozOv.mz-and .mz-vr{visibility:visible;display:flex;gap:18px;color:var(--fg);padding-right:12px}
+#mozOv.mz-and .mz-vbot{height:calc(92px + env(safe-area-inset-bottom));padding:8px 0 0;background:var(--bg);align-items:flex-start}
+#mozOv.mz-and .mz-vbot div{display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--fg);font:500 11.5px Roboto,Arial,sans-serif;width:25%}
+#mozOv.mz-and .mz-vbot svg{width:24px;height:24px}
+/* Keep */
+#mozOv.mz-and #mzNotes{background:var(--bg);padding-top:calc(40px + env(safe-area-inset-top));overflow-y:auto}
+#mozOv .mz-ksearch{margin:6px 14px 12px;height:52px;border-radius:26px;background:#edf2fa;display:flex;align-items:center;gap:14px;padding:0 10px 0 16px;color:var(--sec);font-size:16px}
+#mozOv.mz-and.mz-dark .mz-ksearch{background:#1e1f20}
+#mozOv .mz-ksearch span{flex:1}#mozOv .mz-ksearch svg{width:24px;height:24px}#mozOv .mz-ksearch .mz-av{width:32px;height:32px}
+#mozOv .mz-kcards{columns:2;column-gap:10px;padding:0 14px 120px}
+#mozOv .mz-kc{break-inside:avoid;border:1px solid var(--sep);border-radius:10px;padding:12px;margin-bottom:10px;background:var(--bg)}
+#mozOv .mz-kc b{display:block;font:500 16px Roboto,Arial,sans-serif;color:var(--fg);margin-bottom:6px}
+#mozOv .mz-kc p{margin:0;font-size:14px;line-height:1.4;color:var(--fg)}
+#mozOv .mz-kbot{position:absolute;left:0;right:0;bottom:0;height:calc(64px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:#f3f3f7;display:flex;align-items:center;gap:30px;padding-left:24px;color:var(--fg)}
+#mozOv.mz-dark .mz-kbot{background:#1e1f20}
+#mozOv .mz-kbot>svg{width:24px;height:24px}
+#mozOv .mz-kbot button{position:absolute;right:16px;top:-24px;width:60px;height:60px;border-radius:18px;border:0;background:#c2e7ff;color:#001d35;box-shadow:0 3px 8px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;padding:0}
+#mozOv .mz-kbot button svg{width:28px;height:28px}
+#mozOv.mz-and #mzEdit{background:var(--bg)}
+#mozOv .mz-ktop{display:flex;justify-content:space-between;align-items:center;padding:calc(42px + env(safe-area-inset-top)) 10px 4px;color:var(--fg)}
+#mozOv .mz-ktop .mz-link{color:var(--fg);width:44px;height:44px;display:flex;align-items:center;justify-content:center}
+#mozOv .mz-ktop svg{width:24px;height:24px}#mozOv .mz-ktop span{display:flex;gap:22px;padding-right:12px}
+#mozOv .mz-kti{display:block;width:100%;border:0;outline:0;background:transparent;color:var(--fg);padding:8px 20px;font:500 22px "Google Sans",Roboto,Arial,sans-serif}
+#mozOv .mz-kta{height:50%!important;font:400 17px/1.45 Roboto,Arial,sans-serif!important}
+#mozOv .mz-kfoot{position:absolute;left:0;right:0;bottom:0;padding:14px 16px calc(16px + env(safe-area-inset-bottom));text-align:center;color:var(--sec);font-size:12px;background:#f3f3f7}
+#mozOv.mz-dark .mz-kfoot{background:#1e1f20}
+</style></head><body>
+<div id="land"><h1>Mozaic</h1><p>Ouvre l’application, puis double-tape en haut à gauche pour les réglages cachés.</p><button id="go" type="button">Ouvrir</button></div>
+<script>
+const $=q=>document.querySelector(q);const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));const toast=m=>{};
+/* ---------- Mozaic : galerie photo factice dont le dézoom révèle une photomosaïque de tes vraies photos ---------- */
+const MZ_W = 144, MZ_H = 192, MZ_SW = 36, MZ_SH = 48, MZ_HC = 4 / 3; // vignette 3:4, hauteur d'une case = 4/3 de sa largeur
+const MZ_GRID = { s: 31, m: 41, l: 51 };
+const MZ_CELEBS = ["Michael Jackson", "Elvis Presley", "Johnny Hallyday", "Zinedine Zidane", "Kylian Mbappé", "Cristiano Ronaldo", "Lionel Messi", "Barack Obama", "Donald Trump", "Emmanuel Macron", "Marilyn Monroe", "Albert Einstein", "Brad Pitt", "Angelina Jolie", "Beyoncé", "Rihanna", "Taylor Swift", "Omar Sy", "Jean Dujardin", "Marion Cotillard", "Louis de Funès", "Charlie Chaplin", "Napoléon Bonaparte", "Leonardo DiCaprio", "Tom Cruise", "Will Smith", "Jennifer Lopez", "Lady Gaga", "Madonna", "Céline Dion", "Édith Piaf", "Charles Aznavour", "Mozart", "Pablo Picasso", "Vincent van Gogh", "Leonard de Vinci", "Nelson Mandela", "Mahatma Gandhi", "Martin Luther King", "Winston Churchill", "Charles de Gaulle", "Jacques Chirac", "Nicolas Sarkozy", "François Hollande", "Brigitte Bardot", "Alain Delon", "Jean-Paul Belmondo", "Catherine Deneuve", "Gérard Depardieu", "Jamel Debbouze", "Florence Foresti", "Gad Elmaleh", "Kev Adams", "Soprano", "Stromae", "Aya Nakamura", "Angèle", "Maître Gims", "Dua Lipa", "Ariana Grande", "Justin Bieber", "Shakira", "Eminem", "Snoop Dogg", "Kanye West", "Drake", "Bob Marley", "John Lennon", "Paul McCartney", "David Bowie", "Freddie Mercury", "Jim Carrey", "Robert De Niro", "Al Pacino", "Morgan Freeman", "Samuel L. Jackson", "Dwayne Johnson", "Keanu Reeves", "Johnny Depp", "Scarlett Johansson", "Jennifer Aniston", "Julia Roberts", "Meryl Streep", "Audrey Hepburn", "Grace Kelly", "Sophie Marceau", "Jean Reno", "Vincent Cassel", "Mélanie Laurent", "Léa Seydoux", "Omar Sharif", "Mohamed Ali", "Muhammad Ali", "Michael Jordan", "LeBron James", "Usain Bolt", "Roger Federer", "Rafael Nadal", "Novak Djokovic", "Serena Williams", "Tony Parker", "Teddy Riner", "Tiger Woods", "Lewis Hamilton", "Ayrton Senna", "Pelé", "Diego Maradona", "Neymar", "Antoine Griezmann", "Karim Benzema", "Thierry Henry", "Michel Platini", "Zlatan Ibrahimović", "Harry Potter", "Daniel Radcliffe", "Elon Musk", "Bill Gates", "Steve Jobs", "Mark Zuckerberg", "Jeff Bezos", "Pape François", "Reine Elizabeth II", "Prince William", "Kate Middleton", "Lady Diana", "Jacques Brel", "Serge Gainsbourg", "Claude François", "Mylène Farmer", "Vanessa Paradis", "Patrick Bruel", "Florent Pagny", "Jean-Jacques Goldman", "Michel Sardou", "Dalida", "Joe Dassin", "Renaud", "Zazie", "Louane", "Vitaa", "Slimane", "Teddy Riner", "Tom Hanks", "Harrison Ford", "Arnold Schwarzenegger", "Sylvester Stallone", "Bruce Willis", "Clint Eastwood", "Jackie Chan", "Bruce Lee", "Mr Bean", "Rowan Atkinson", "Bear Grylls", "Cyril Hanouna", "Jean-Luc Reichmann", "Nagui", "Laurent Ruquier", "Michel Drucker", "Mimie Mathy", "Franck Dubosc", "Dany Boon", "Christian Clavier", "Michèle Laroque", "Muriel Robin", "Coluche", "Raymond Devos", "Bourvil", "Fernandel", "Yannick Noah", "Amélie Mauresmo", "Marie-José Pérec", "Laure Manaudou", "Léon Marchand", "Florent Manaudou", "Armand Duplantis", "Simone Biles", "Greta Thunberg", "Malala Yousafzai", "Mère Teresa", "Dalaï-lama"];
+const mzNorm = s => (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
+function mzLev(a, b) {
+  if (a === b) return 0; if (!a.length) return b.length; if (!b.length) return a.length;
+  let p = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) { const q = [i]; for (let j = 1; j <= b.length; j++) q[j] = Math.min(p[j] + 1, q[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = q; }
+  return p[b.length];
+}
+function mzBestName(query, names) { // correction des fautes, des accents et des noms incomplets (nom de famille seul)
+  const q = mzNorm(query); if (!q) return null; let best = null;
+  for (const n of names) {
+    const nn = mzNorm(n); if (!nn) continue;
+    let d = mzLev(q, nn) / Math.max(q.length, nn.length);
+    const toks = nn.split(" "); if (toks.length > 1) { const t = toks[toks.length - 1]; if (t.length >= 4) d = Math.min(d, mzLev(q, t) / Math.max(q.length, t.length) + 0.1); }
+    if (!best || d < best.d) best = { name: n, d };
+  }
+  return best && best.d <= 0.28 ? best : null;
+}
+const mzClean = raw => { let t = String(raw || "").split("\n").map(x => x.trim()).find(x => x) || ""; t = t.replace(/^(ah|alors|donc|bon|ok|et|c['’]est|tu (as|a) pens[ée]e? [àa]|tu penses [àa]|vous (avez|aviez) pens[ée]e? [àa]|il s['’]agit de|je dirais|je vois)\s+/i, "").replace(/\b(c['’]est (bien )?[çc]a|non\?|hein)\b.*$/i, "").replace(/[?!.…]+$/g, "").trim(); return t.slice(0, 60); };
+
+/* --- stockage local (IndexedDB) : seulement des miniatures, jamais d'envoi --- */
+let mzDbP = null;
+function mzIdb() {
+  if (mzDbP) return mzDbP;
+  return mzDbP = new Promise((res, rej) => {
+    try { const r = indexedDB.open("grimoire-mozaic", 1); r.onupgradeneeded = () => { const d = r.result; d.createObjectStore("photos", { keyPath: "id" }); d.createObjectStore("portraits", { keyPath: "key" }); }; r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); r.onblocked = () => rej(new Error("blocked")); } catch (e) { rej(e); }
+  });
+}
+const mzReq = rq => new Promise((res, rej) => { rq.onsuccess = () => res(rq.result); rq.onerror = () => rej(rq.error); });
+const mzAll = async st => { try { const d = await mzIdb(); return await mzReq(d.transaction(st).objectStore(st).getAll()); } catch (e) { return []; } };
+const mzPut = async (st, v) => { const d = await mzIdb(); const t = d.transaction(st, "readwrite"); t.objectStore(st).put(v); await new Promise((r, j) => { t.oncomplete = r; t.onerror = () => j(t.error); }); };
+const mzDel = async (st, k) => { const d = await mzIdb(); const t = d.transaction(st, "readwrite"); t.objectStore(st).delete(k); await new Promise((r, j) => { t.oncomplete = r; t.onerror = () => j(t.error); }); };
+const mzClr = async st => { const d = await mzIdb(); const t = d.transaction(st, "readwrite"); t.objectStore(st).clear(); await new Promise((r, j) => { t.oncomplete = r; t.onerror = () => j(t.error); }); };
+function mzCfg() {
+  let c = {}; try { c = JSON.parse(localStorage.getItem("grimoire.mozaic") || "{}"); } catch (e) {}
+  return { start: c.start || null, tint: +c.tint >= 0 && +c.tint <= 100 ? Math.round(+c.tint) : 35, grid: MZ_GRID[c.grid] ? c.grid : "m", style: ["auto", "ios", "and"].includes(c.style) ? c.style : "auto", theme: ["auto", "light", "dark"].includes(c.theme) ? c.theme : "auto",
+    lang: typeof c.lang === "string" && c.lang ? c.lang : "fr-FR", haptic: c.haptic !== false, peek: c.peek === undefined ? !navigator.vibrate : !!c.peek, bar: !!c.bar, wp: !!c.wp };
+}
+const mzSave = c => { try { localStorage.setItem("grimoire.mozaic", JSON.stringify(c)); } catch (e) {} };
+
+/* --- images --- */
+function mzCover(src, sw, sh, w, h, cx = 0.5, cy = 0.5) { // recadre src en w×h (ratio imposé)
+  const c = document.createElement("canvas"); c.width = w; c.height = h; const x = c.getContext("2d"); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = "high";
+  const k = Math.max(w / sw, h / sh), vw = w / k, vh = h / k, sx = Math.max(0, Math.min(sw - vw, sw * cx - vw / 2)), sy = Math.max(0, Math.min(sh - vh, sh * cy - vh / 2));
+  x.drawImage(src, sx, sy, vw, vh, 0, 0, w, h); return c;
+}
+const mzBlob = (c, q) => new Promise(r => c.toBlob(r, "image/jpeg", q));
+async function mzDecode(file) {
+  try { return await createImageBitmap(file); } catch (e) {}
+  return new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = fr.result; }; fr.onerror = rej; fr.readAsDataURL(file); });
+}
+async function mzProcess(file) { // une vraie photo → miniature 3:4, version d'affichage 3:4, couleur moyenne
+  const bmp = await mzDecode(file), bw = bmp.naturalWidth || bmp.width, bh = bmp.naturalHeight || bmp.height;
+  const full = mzCover(bmp, bw, bh, 720, 960); if (bmp.close) bmp.close();
+  const th = document.createElement("canvas"); th.width = MZ_W; th.height = MZ_H; const tx = th.getContext("2d"); tx.imageSmoothingQuality = "high"; tx.drawImage(full, 0, 0, MZ_W, MZ_H);
+  const sm = document.createElement("canvas"); sm.width = 12; sm.height = 16; const sx = sm.getContext("2d"); sx.imageSmoothingQuality = "high"; sx.drawImage(th, 0, 0, 12, 16);
+  const d = sx.getImageData(0, 0, 12, 16).data; let r = 0, g = 0, b = 0, n = 0; for (let i = 0; i < d.length; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2]; n++; }
+  r /= n; g /= n; b /= n;
+  return { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), ord: Date.now() + Math.random(), t: await mzBlob(th, 0.86), f: await mzBlob(full, 0.82), c: [r, g, b], l: 0.299 * r + 0.587 * g + 0.114 * b };
+}
+async function mzToLib(row) { // ligne stockée → vignettes prêtes à dessiner
+  const img = await createImageBitmap(row.t), sm = document.createElement("canvas"); sm.width = MZ_SW; sm.height = MZ_SH;
+  const x = sm.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(img, 0, 0, MZ_SW, MZ_SH);
+  return { id: row.id, ord: row.ord, img, sm, c: row.c, l: row.l, f: row.f };
+}
+
+/* --- cible : portrait recadré, ou mot en grosses lettres --- */
+function mzTextCanvas(text) {
+  const W = 480, H = 640, c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
+  x.fillStyle = "#fff"; x.fillRect(0, 0, W, H); x.fillStyle = "#000"; x.textAlign = "center"; x.textBaseline = "middle"; x.lineJoin = "round";
+  const words = text.trim().toUpperCase().split(/\s+/).filter(Boolean), fam = '"Arial Black","Helvetica Neue",Impact,Arial,sans-serif', maxW = W * 0.94;
+  let size = 260, lines = [words.join(" ")];
+  for (; size > 40; size -= 6) {
+    x.font = `900 ${size}px ${fam}`;
+    lines = []; let cur = ""; let ok = true;
+    for (const w of words) { const t = cur ? cur + " " + w : w; if (x.measureText(t).width <= maxW) cur = t; else { if (!cur) { ok = false; break; } lines.push(cur); cur = w; } }
+    if (!ok) continue; lines.push(cur);
+    if (lines.some(l => x.measureText(l).width > maxW) || lines.length * size * 1.05 > H * 0.9) continue; break;
+  }
+  x.font = `900 ${size}px ${fam}`; x.lineWidth = size * 0.07; x.strokeStyle = "#000";
+  const lh = size * 1.05, sy = Math.max(1, Math.min(2.4, (H * 0.8) / (lines.length * lh))), y0 = -(lines.length - 1) * lh / 2; // lettres étirées en hauteur : plus lisibles en mosaïque
+  x.save(); x.translate(W / 2, H / 2); x.scale(1, sy);
+  lines.forEach((l, i) => { x.strokeText(l, 0, y0 + i * lh); x.fillText(l, 0, y0 + i * lh); });
+  x.restore(); return c;
+}
+const mzDiag = { errs: [] };
+function mzNote(m) { mzDiag.errs.push(m); if (mzDiag.errs.length > 8) mzDiag.errs.shift(); }
+async function mzFetchJson(url, ms = 6500) {
+  const ac = new AbortController(), t = setTimeout(() => ac.abort(), ms);
+  try { const r = await fetch(url, { signal: ac.signal }); if (!r.ok) throw new Error("http " + r.status); return await r.json(); } finally { clearTimeout(t); }
+}
+function mzJsonp(url, ms = 6500) { // 2e voie si fetch est bloqué par le bac à sable : balise <script> (JSONP de l'API MediaWiki)
+  return new Promise((res, rej) => {
+    const cb = "mzcb" + Math.random().toString(36).slice(2), s = document.createElement("script"); let done = false, t = 0;
+    const fin = (f, v) => { if (done) return; done = true; clearTimeout(t); try { delete window[cb]; } catch (e) { window[cb] = undefined; } s.remove(); f(v); };
+    window[cb] = d => fin(res, d); s.onerror = () => fin(rej, new Error("script bloqué")); t = setTimeout(() => fin(rej, new Error("délai dépassé")), ms);
+    s.src = url.replace("&origin=*", "") + "&callback=" + cb; document.head.appendChild(s);
+  });
+}
+async function mzGetJson(url) {
+  try { const r = await mzFetchJson(url); mzDiag.via = "fetch"; return r; }
+  catch (e) { mzNote("fetch : " + ((e && e.message) || e)); try { const r = await mzJsonp(url); mzDiag.via = "script"; return r; } catch (e2) { mzNote("script : " + ((e2 && e2.message) || e2)); throw e2; } }
+}
+async function mzNetTest() {
+  mzDiag.errs = []; mzDiag.via = "";
+  try {
+    const u = await mzWikiImg("Michael Jackson", "fr", true);
+    if (!u) return "Wikipédia répond (via " + mzDiag.via + ") mais aucun portrait n’a été trouvé.";
+    try { await mzLoadImg(u, true); return "Connexion OK (via " + mzDiag.via + ") : portrait chargé."; } catch (e) { return "Wikipédia répond (via " + mzDiag.via + ") mais l’image est bloquée par le navigateur."; }
+  } catch (e) { return "Pas d’accès à Wikipédia depuis cette page (" + (mzDiag.errs.join(" ; ") || "réseau") + "). Utilise « Portraits personnels »."; }
+}
+async function mzWikiImg(q, lang, needHuman) { // portrait Wikipédia d'une personne (jamais d'un objet : on vérifie « être humain » sur Wikidata)
+  const base = `https://${lang}.wikipedia.org/w/api.php?format=json&origin=*&action=query`;
+  const r = await mzGetJson(`${base}&generator=search&gsrsearch=${encodeURIComponent(q)}&gsrlimit=5&prop=pageimages|pageprops&piprop=thumbnail&pithumbsize=900&ppprop=wikibase_item`);
+  const pages = Object.values((r.query && r.query.pages) || {}).sort((a, b) => a.index - b.index).filter(p => p.thumbnail && p.thumbnail.source);
+  if (!pages.length) return null;
+  const nq = mzNorm(q), close = p => { const t = mzNorm(p.title); return t.includes(nq) || nq.includes(t) || mzLev(t, nq) / Math.max(t.length, nq.length) <= 0.35; };
+  let ok = pages.filter(close); if (!ok.length) return null;
+  if (needHuman) {
+    const ids = ok.map(p => p.pageprops && p.pageprops.wikibase_item).filter(Boolean);
+    if (ids.length) {
+      try {
+        const w = await mzGetJson(`https://www.wikidata.org/w/api.php?format=json&origin=*&action=wbgetentities&props=claims&ids=${ids.join("|")}`);
+        const human = new Set(ids.filter(id => { const e = w.entities && w.entities[id], cl = e && e.claims && e.claims.P31; return cl && cl.some(c => c.mainsnak && c.mainsnak.datavalue && c.mainsnak.datavalue.value && c.mainsnak.datavalue.value.id === "Q5"); }));
+        ok = ok.filter(p => p.pageprops && human.has(p.pageprops.wikibase_item));
+      } catch (e) { /* Wikidata injoignable : on garde le premier résultat */ }
+    } else ok = [];
+  }
+  return ok.length ? ok[0].thumbnail.source : null;
+}
+function mzLoadImg(src, cors) { return new Promise((res, rej) => { const im = new Image(); if (cors) im.crossOrigin = "anonymous"; im.onload = () => res(im); im.onerror = rej; im.src = src; setTimeout(() => rej(new Error("timeout")), 9000); }); }
+async function mzPortrait(img) { // recadrage 3:4 centré sur le visage (détecteur du navigateur s'il existe)
+  const w = img.naturalWidth || img.width, h = img.naturalHeight || img.height; let cx = 0.5, cy = w / h > 0.75 ? 0.5 : 0.36;
+  try { if (window.FaceDetector) { const f = await new window.FaceDetector({ fastMode: true, maxDetectedFaces: 1 }).detect(img); if (f[0]) { const b = f[0].boundingBox; cx = (b.x + b.width / 2) / w; cy = (b.y + b.height / 2) / h; const vh = Math.min(h, Math.max(b.height * 2.6, 1)), vw = vh * 0.75; if (vw > w) { /* image trop étroite */ } } } } catch (e) {}
+  return mzCover(img, w, h, 360, 480, cx, cy);
+}
+async function mzResolve(raw, customRows, lang) {
+  const q = mzClean(raw); if (!q) return null;
+  const cn = customRows.map(r => r.name), cb = mzBestName(q, cn);
+  if (cb) { const row = customRows.find(r => r.name === cb.name); try { const bm = await createImageBitmap(row.blob); return { kind: "portrait", name: row.name, target: await mzPortrait(bm) }; } catch (e) {} }
+  const loc = mzBestName(q, MZ_CELEBS), name = loc ? loc.name : q;
+  let why = "";
+  mzDiag.errs = [];
+  for (const lg of lang.startsWith("fr") ? ["fr", "en"] : [lang.slice(0, 2), "en"]) {
+    let url = null;
+    try { url = await mzWikiImg(name, lg, true); } catch (e) { why = "réseau bloqué ou injoignable"; continue; }
+    if (!url) { why = why || "aucun portrait trouvé pour « " + name + " »"; continue; }
+    try { const im = await mzLoadImg(url, true); return { kind: "portrait", name, target: await mzPortrait(im) }; } catch (e) { why = "image du portrait refusée par le navigateur"; }
+  }
+  return { kind: "text", name: q, target: mzTextCanvas(q), why };
+}
+
+/* --- la photomosaïque : tonalité de chaque case → photo réelle de même luminosité --- */
+function mzBuild(target, N, lib) {
+  const g = document.createElement("canvas"); g.width = g.height = N; const x = g.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(target, 0, 0, N, N);
+  const d = x.getImageData(0, 0, N, N).data, L = new Float32Array(N * N);
+  for (let i = 0; i < N * N; i++) L[i] = (0.299 * d[i * 4] + 0.587 * d[i * 4 + 1] + 0.114 * d[i * 4 + 2]) / 255;
+  { // contraste local : accentue yeux, bouche et contours pour que le visage reste reconnaissable
+    const B = new Float32Array(N * N), R = 2;
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { let t = 0, n = 0; for (let dy = -R; dy <= R; dy++) for (let dx = -R; dx <= R; dx++) { const yy = y + dy, xx = x + dx; if (yy < 0 || xx < 0 || yy >= N || xx >= N) continue; t += L[yy * N + xx]; n++; } B[y * N + x] = t / n; }
+    for (let i = 0; i < N * N; i++) L[i] = Math.max(0, Math.min(1, L[i] + 1.4 * (L[i] - B[i])));
+  }
+  const sorted = Array.from(L).sort((a, b) => a - b), pct = (arr, p) => arr[Math.min(arr.length - 1, Math.max(0, Math.round(p * (arr.length - 1))))];
+  const tl = pct(sorted, 0.03), th = Math.max(tl + 0.05, pct(sorted, 0.97));
+  const ll = lib.map((p, i) => [p.l, i]).sort((a, b) => a[0] - b[0]), lo = pct(ll.map(a => a[0]), 0.03), hi = Math.max(lo + 1, pct(ll.map(a => a[0]), 0.97));
+  const cells = new Int32Array(N * N).fill(-1), gray = new Uint8Array(N * N), uses = new Int32Array(lib.length), cc = (N - 1) / 2;
+  const win = Math.max(8, Math.min(40, Math.round(lib.length / 4)));
+  const order = []; for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) order.push([r, c]);
+  for (const [r, c] of order) {
+    const i = r * N + c, t = Math.max(0, Math.min(1, (L[i] - tl) / (th - tl))); gray[i] = Math.round(t * 255);
+    const want = lo + t * (hi - lo); let a = 0, b = ll.length - 1; while (a < b) { const m = (a + b) >> 1; if (ll[m][0] < want) a = m + 1; else b = m; }
+    let bestK = -1, bestCost = 1e9;
+    for (let k = Math.max(0, a - win); k <= Math.min(ll.length - 1, a + win); k++) {
+      const pi = ll[k][1]; let cost = Math.abs(ll[k][0] - want) / 255 * 4 + uses[pi] * 0.035;
+      for (let dr = -2; dr <= 2; dr++) for (let dc = -2; dc <= 2; dc++) { const rr = r + dr, c2 = c + dc; if (rr < 0 || c2 < 0 || rr >= N || c2 >= N) continue; if (cells[rr * N + c2] === pi) cost += (Math.abs(dr) + Math.abs(dc) <= 1 ? 1.2 : 0.5); }
+      if (cost < bestCost) { bestCost = cost; bestK = pi; }
+    }
+    cells[i] = bestK; uses[bestK]++;
+  }
+  return { N, cc, cells, gray };
+}
+function openMozaic() {
+  if ($("#mozOv")) return;
+  const cfg = mzCfg();
+  const ov = document.createElement("div"); ov.id = "mozOv";
+  const sysOf = () => cfg.style === "auto" ? (/android/i.test(navigator.userAgent) ? "and" : "ios") : cfg.style;
+  const isDark = () => cfg.theme === "auto" ? !!(window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) : cfg.theme === "dark";
+  const look = () => { ov.className = `mz-${sysOf()} mz-${isDark() ? "dark" : "light"}${cur === "home" ? " mz-homeon" : ""}`; };
+  const svgI = { back: '<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>', arr: '<svg viewBox="0 0 24 24"><path d="M20 12H5m6-6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' };
+  const chrome = () => {
+    const a = sysOf() === "and", t = q("#mzVTop"), b = q("#mzVBot");
+    t.innerHTML = a ? `<button type="button" id="mzVBack" class="mz-vb" aria-label="Retour">${svgI.arr}</button><span class="mz-vr"><svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1 0-8 5 5 0 0 1 9.600-1A4.500 4.500 0 0 1 17 18z" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.800" fill="currentColor"/><circle cx="12" cy="12" r="1.800" fill="currentColor"/><circle cx="12" cy="19" r="1.800" fill="currentColor"/></svg></span>`
+      : `<button type="button" id="mzVBack" class="mz-vb" aria-label="Retour"></button><span id="mzVDate"><b>Aujourd’hui</b><small>${new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}</small></span><span class="mz-vr">Modifier</span>`;
+    b.innerHTML = a ? ["Partager|<path d='M12 15V4m-4 4l4-4 4 4M5 12v7h14v-7' fill='none' stroke='currentColor' stroke-width='1.800' stroke-linecap='round' stroke-linejoin='round'/>", "Modifier|<path d='M5 7h8m4 0h2M5 17h2m4 0h8M13 4v6m-6 4v6' fill='none' stroke='currentColor' stroke-width='1.800' stroke-linecap='round'/>", "Lens|<rect x='4' y='4' width='16' height='16' rx='4' fill='none' stroke='currentColor' stroke-width='1.800'/><circle cx='12' cy='12' r='3.200' fill='none' stroke='currentColor' stroke-width='1.800'/>", "Supprimer|<path d='M6 7h12m-9 0V5h6v2m-8 0l1 12h8l1-12' fill='none' stroke='currentColor' stroke-width='1.800' stroke-linecap='round' stroke-linejoin='round'/>"].map(x => { const [l, p] = x.split("|"); return `<div><svg viewBox="0 0 24 24">${p}</svg><span>${l}</span></div>`; }).join("") : "<i></i><i></i><i></i><i></i>";
+  };
+  const buildHome = () => { q("#mzHomeC").innerHTML = homeHTML(); };
+  const restyle = () => { look(); buildHome(); chrome(); galBuilt = false; if (cur === "gal") { buildGallery(); } else if (cur === "notes") drawNotes(); };
+  const T = { ios: { tabs: ["Photothèque", "Pour vous", "Albums", "Recherche"], title: "Photothèque" }, and: { tabs: ["Photos", "Collections"], title: "Photos" } };
+  const dateStr = (d = new Date()) => d.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }) + " à " + d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+  const glyph = {
+    msg: '<svg viewBox="0 0 24 24"><path d="M12 5c4.4 0 8 2.7 8 6s-3.6 6-8 6c-.8 0-1.6-.1-2.300-.3L6 19l.9-3.100C5.100 14.800 4 13 4 11c0-3.300 3.600-6 8-6z" fill="#fff"/></svg>',
+    cal: '', cam: '<svg viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="10" rx="2.500" fill="#fff"/><circle cx="12" cy="13" r="3" fill="#8e8e93"/><rect x="9" y="5.500" width="6" height="3" rx="1" fill="#fff"/></svg>',
+    map: '<svg viewBox="0 0 24 24"><path d="M12 4a5 5 0 0 1 5 5c0 4-5 10-5 10S7 13 7 9a5 5 0 0 1 5-5z" fill="#fff"/><circle cx="12" cy="9" r="2" fill="#34a853"/></svg>',
+    wea: '<svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="4" fill="#ffd60a"/><path d="M8 18a4 4 0 0 1 0-8h1a5 5 0 0 1 9 2 3 3 0 0 1-1 6z" fill="#fff"/></svg>',
+    clk: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="#fff"/><path d="M12 7v5l3 2" stroke="#000" stroke-width="1.600" fill="none" stroke-linecap="round"/></svg>',
+    rem: '<svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="2" fill="#ff3b30"/><circle cx="8" cy="13" r="2" fill="#ff9500"/><circle cx="8" cy="18" r="2" fill="#34c759"/><path d="M12 8h7M12 13h7M12 18h7" stroke="#8e8e93" stroke-width="1.500"/></svg>',
+    wal: '<svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="11" rx="2" fill="#ff9500"/><rect x="4" y="10" width="16" height="3" fill="#fff" opacity=".8"/></svg>',
+    app: '<svg viewBox="0 0 24 24"><path d="M8 18L15 6M10 6l7 12M7 14h10" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/></svg>',
+    set: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="3 2"/><circle cx="12" cy="12" r="3" fill="#fff"/></svg>',
+    tel: '<svg viewBox="0 0 24 24"><path d="M8 5l2 4-2 2c1 2 3 4 5 5l2-2 4 2-1 3c-6 1-14-7-13-13z" fill="#fff"/></svg>',
+    saf: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="#fff" stroke-width="1.500"/><path d="M15 9l-2 5-4 1 2-5z" fill="#ff3b30"/></svg>',
+    mus: '<svg viewBox="0 0 24 24"><path d="M10 17V7l8-2v10" fill="none" stroke="#fff" stroke-width="2"/><circle cx="8" cy="17" r="2.500" fill="#fff"/><circle cx="16" cy="15" r="2.500" fill="#fff"/></svg>',
+    mail: '<svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="11" rx="2" fill="#fff"/><path d="M5 9l7 5 7-5" stroke="#0a84ff" stroke-width="1.500" fill="none"/></svg>',
+    pho: '<svg viewBox="0 0 24 24">' + ["#ff3b30", "#ff9500", "#ffcc00", "#34c759", "#0a84ff", "#af52de"].map((c, i) => `<ellipse cx="12" cy="7.500" rx="3" ry="4.500" fill="${c}" opacity=".85" transform="rotate(${i * 60} 12 12)"/>`).join("") + "</svg>",
+    not: '<svg viewBox="0 0 24 24"><rect x="0" y="0" width="24" height="8" fill="#f7c948"/><path d="M5 13h14M5 17h14" stroke="#c7c7cc" stroke-width="1.200"/></svg>',
+  };
+  const ic = (id, bg) => `<div class="mz-ic" style="background:${bg}">${glyph[id]}</div>`;
+  const appsRow = [["Messages", "msg", "#34c759"], ["Calendrier", "cal", "#fff"], ["Photos", "pho", "#fff", "photos"], ["Appareil photo", "cam", "#8e8e93"], ["Plans", "map", "#4cd964"], ["Météo", "wea", "#4a90e2"], ["Horloge", "clk", "#000"], ["Notes", "not", "#fff", "notes"], ["Rappels", "rem", "#fff"], ["Wallet", "wal", "#000"], ["App Store", "app", "#0a84ff"], ["Réglages", "set", "#8e8e93"]];
+  const dock = [["tel", "#34c759"], ["saf", "#0a84ff"], ["mus", "#ff375f"], ["mail", "#0a84ff"]];
+  const dayN = new Date().getDate();
+  const calIc = `<div class="mz-ic" style="background:#fff"><div class="mz-cal"><b>${new Date().toLocaleDateString("fr-FR", { weekday: "short" }).replace(".", "").toUpperCase()}</b><span>${dayN}</span></div></div>`;
+  /* --- icônes Android (style Pixel) --- */
+  const ag = {
+    pho: '<svg viewBox="0 0 48 48"><path d="M24 24V10a7 7 0 0 1 7 7 7 7 0 0 1-7 7z" fill="#ea4335"/><path d="M24 24h14a7 7 0 0 1-7 7 7 7 0 0 1-7-7z" fill="#4285f4" transform="rotate(0)"/><path d="M24 24v14a7 7 0 0 1-7-7 7 7 0 0 1 7-7z" fill="#34a853"/><path d="M24 24H10a7 7 0 0 1 7-7 7 7 0 0 1 7 7z" fill="#fbbc04"/></svg>',
+    kee: '<svg viewBox="0 0 48 48"><rect x="13" y="9" width="22" height="30" rx="3" fill="#fff"/><path d="M24 15a6 6 0 0 0-3 11v3h6v-3a6 6 0 0 0-3-11z" fill="#fbbc04"/><rect x="21" y="30" width="6" height="2" fill="#f29900"/></svg>',
+    map: '<svg viewBox="0 0 48 48"><path d="M24 8a10 10 0 0 0-10 10c0 8 10 22 10 22s10-14 10-22A10 10 0 0 0 24 8z" fill="#ea4335"/><circle cx="24" cy="18" r="4" fill="#fff"/><path d="M14 18a10 10 0 0 1 10-10v10z" fill="#4285f4"/><path d="M34 18a10 10 0 0 0-10-10v10z" fill="#fbbc04" opacity=".0"/></svg>',
+    yt: '<svg viewBox="0 0 48 48"><rect x="7" y="12" width="34" height="24" rx="7" fill="#ff0000"/><path d="M20 18v12l11-6z" fill="#fff"/></svg>',
+    gml: '<svg viewBox="0 0 48 48"><path d="M8 14l16 12 16-12v-1a2 2 0 0 0-2-2H10a2 2 0 0 0-2 2z" fill="#ea4335"/><path d="M8 14v20a2 2 0 0 0 2 2h5V22z" fill="#4285f4"/><path d="M40 14v20a2 2 0 0 1-2 2h-5V22z" fill="#34a853"/><path d="M15 22l9 7 9-7v-6l-9 7-9-7z" fill="#c5221f" opacity=".0"/></svg>',
+    ply: '<svg viewBox="0 0 48 48"><path d="M13 9l17 15-17 15z" fill="#00c4ff"/><path d="M13 9l17 15 5-5-18-10z" fill="#00e676"/><path d="M13 39l17-15 5 5-18 10z" fill="#f44336"/><path d="M35 19l6 5-6 5-5-5z" fill="#ffc107"/></svg>',
+    cal: '<svg viewBox="0 0 48 48"><rect x="9" y="9" width="30" height="30" rx="4" fill="#fff" stroke="#dadce0" stroke-width="1.500"/><path d="M9 13a4 4 0 0 1 4-4h22a4 4 0 0 1 4 4v5H9z" fill="#1a73e8"/><text x="24" y="33" font-size="14" font-weight="700" text-anchor="middle" fill="#1a73e8" font-family="Arial">' + dayN + '</text></svg>',
+    clk: '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="15" fill="#e8f0fe"/><circle cx="24" cy="24" r="15" fill="none" stroke="#1a73e8" stroke-width="2.500"/><path d="M24 14v10l7 4" stroke="#1a73e8" stroke-width="2.500" fill="none" stroke-linecap="round"/></svg>',
+    set: '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="8" fill="none" stroke="#5f6368" stroke-width="5" stroke-dasharray="4.700 3"/><circle cx="24" cy="24" r="10.500" fill="none" stroke="#5f6368" stroke-width="3"/><circle cx="24" cy="24" r="4" fill="#5f6368"/></svg>',
+    fil: '<svg viewBox="0 0 48 48"><path d="M8 14a3 3 0 0 1 3-3h9l4 4h13a3 3 0 0 1 3 3v17a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3z" fill="#4285f4"/><path d="M8 20h32v14a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3z" fill="#1a73e8" opacity=".55"/></svg>',
+    tel: '<svg viewBox="0 0 48 48"><path d="M16 11l5 8-3 3c2 4 5 7 9 9l3-3 8 5-2 4c-11 2-26-13-24-24z" fill="#fff"/></svg>',
+    msg: '<svg viewBox="0 0 48 48"><path d="M10 12a3 3 0 0 1 3-3h22a3 3 0 0 1 3 3v17a3 3 0 0 1-3 3H21l-8 7v-7a3 3 0 0 1-3-3z" fill="#fff"/><circle cx="18" cy="21" r="2" fill="#1a73e8"/><circle cx="24" cy="21" r="2" fill="#1a73e8"/><circle cx="30" cy="21" r="2" fill="#1a73e8"/></svg>',
+    chr: '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="15" fill="#ea4335"/><path d="M24 24L11 16.500A15 15 0 0 0 24 39z" fill="#34a853"/><path d="M24 24l13 7.500A15 15 0 0 1 24 39z" fill="#fbbc04" opacity=".0"/><path d="M24 39a15 15 0 0 0 13-22.500H24z" fill="#fbbc04"/><path d="M24 39L11 16.500 24 24z" fill="#34a853"/><circle cx="24" cy="24" r="6.500" fill="#fff"/><circle cx="24" cy="24" r="5" fill="#4285f4"/></svg>',
+    cam: '<svg viewBox="0 0 48 48"><rect x="9" y="14" width="30" height="21" rx="5" fill="#5f6368"/><rect x="17" y="10" width="14" height="6" rx="2" fill="#5f6368"/><circle cx="24" cy="25" r="7.500" fill="#e8eaed"/><circle cx="24" cy="25" r="4.500" fill="#1a73e8"/></svg>',
+  };
+  const aIc = (id, bg) => `<div class="mz-aic" style="background:${bg}">${ag[id]}</div>`;
+  const aApps = [["Photos", "pho", "#fff", "photos"], ["Keep", "kee", "#fbbc04", "notes"], ["Maps", "map", "#fff"], ["YouTube", "yt", "#fff"], ["Gmail", "gml", "#fff"], ["Play Store", "ply", "#fff"], ["Agenda", "cal", "#fff"], ["Horloge", "clk", "#fff"], ["Paramètres", "set", "#e8eaed"], ["Fichiers", "fil", "#fff"]];
+  const aDock = [["tel", "#1a73e8"], ["msg", "#1a73e8"], ["chr", "#fff"], ["cam", "#fff"]];
+  const glance = () => { const d = new Date().toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short" }); return `<div class="mz-glance"><b>${esc(d.replace(/^./, c => c.toLowerCase()))}</b><span><svg viewBox="0 0 24 24"><circle cx="9" cy="10" r="4" fill="#fdd663"/><path d="M8 19a4 4 0 0 1 0-8h1a5 5 0 0 1 9 2 3 3 0 0 1-1 6z" fill="#e8eaed"/></svg>27 °C</span></div>`; };
+  const homeHTML = () => sysOf() === "and"
+    ? `<div class="mz-ahome">${glance()}
+        <div class="mz-aapps">${aApps.map(a => `<button type="button" class="mz-aapp" ${a[3] ? `data-go="${a[3]}"` : ""} aria-label="${a[0]}">${aIc(a[1], a[2])}<span>${a[0]}</span></button>`).join("")}</div>
+        <div class="mz-adock">${aDock.map(d => `<div class="mz-aapp">${aIc(d[0], d[1])}</div>`).join("")}</div>
+        <div class="mz-asearch"><b class="mz-g">G</b><span></span><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.500" fill="currentColor"/></svg></div></div>`
+    : `<div class="mz-apps">${appsRow.map(a => `<button type="button" class="mz-app" ${a[3] ? `data-go="${a[3]}"` : ""} aria-label="${a[0]}">${a[1] === "cal" ? calIc : ic(a[1], a[2])}<span>${a[0]}</span></button>`).join("")}</div>
+      <div class="mz-dock">${dock.map(d => `<div class="mz-app">${ic(d[0], d[1])}</div>`).join("")}</div>`;
+  ov.innerHTML = `
+    <div class="mz-scr" id="mzHome"><div class="mz-wall" id="mzWall"></div><div id="mzHomeC"></div></div>
+    <div class="mz-scr" id="mzNotes" hidden></div>
+    <div class="mz-scr" id="mzEdit" hidden></div>
+    <div class="mz-scr" id="mzGal" hidden></div>
+    <div class="mz-scr mz-view" id="mzView" hidden><canvas id="mzC"></canvas>
+      <div class="mz-vtop" id="mzVTop"></div>
+      <div class="mz-vbot" id="mzVBot"></div><div class="mz-slide" id="mzSlide"></div></div>
+    <div class="mz-sbar" id="mzSbar" hidden><b id="mzTime"></b><span class="mz-sr"><i class="mz-sig"></i><i class="mz-bat"></i></span></div>
+    <button type="button" class="mz-hbar" id="mzHbar" aria-label="Accueil"><i></i></button>
+    <button type="button" class="mz-hot mz-tl" id="mzTL" aria-label="Réglages"></button><button type="button" class="mz-hot mz-tr" id="mzTR" aria-label="Saisie"></button>
+    <button type="button" class="mz-hot mz-bl" id="mzBL" aria-label="Voix"></button><button type="button" class="mz-hot mz-br" id="mzBR" aria-label="Remise à zéro"></button>
+    <div class="mz-peek" id="mzPeek" hidden></div>
+    <div class="mz-sec" id="mzSec" hidden><input id="mzSecIn" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="…" aria-label="Saisie"><button type="button" id="mzSecOk">OK</button></div>
+    <div class="mz-menu" id="mzMenu" hidden></div>
+    <input type="file" id="mzFPh" accept="image/*" multiple hidden><input type="file" id="mzFPo" accept="image/*" multiple hidden><input type="file" id="mzFWp" accept="image/*" hidden>`;
+  document.body.appendChild(ov); document.body.classList.add("moz-on");
+  try { if (ov.requestFullscreen && !document.fullscreenElement) ov.requestFullscreen().catch(() => {}); } catch (e) {}
+  const q = s => ov.querySelector(s), qa = s => [...ov.querySelectorAll(s)];
+  let W = 0, H = 0, dpr = 1, lib = [], customRows = [], armed = null, armTok = 0, lastRaw = "", cur = "home", V = null, libReady = null, notes = [], editVal = "", editTimer = 0, rec = null, listening = false;
+  const sizeAll = () => { W = ov.clientWidth; H = ov.clientHeight; dpr = Math.min(3, window.devicePixelRatio || 1); if (V) viewResize(); };
+
+  /* ---------- signaux discrets ---------- */
+  const buzz = p => { if (cfg.haptic) { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} } };
+  const peekUpd = () => { const p = q("#mzPeek"); if (!cfg.peek || !armed) { p.hidden = true; return; } p.hidden = false; p.innerHTML = armed.kind === "text" ? "<i></i><i></i>" : "<i></i>"; };
+  const signal = k => { if (k === "text") buzz([40, 70, 40]); else if (k === "err") buzz([140]); else buzz(40); peekUpd(); };
+
+  /* ---------- bibliothèque ---------- */
+  const loadLib = async () => {
+    const rows = (await mzAll("photos")).sort((a, b) => a.ord - b.ord), out = [];
+    for (const r of rows) { try { out.push(await mzToLib(r)); } catch (e) {} }
+    lib = out; customRows = (await mzAll("portraits")).filter(r => r.key !== "__wp");
+    const wp = (await mzAll("portraits")).find(r => r.key === "__wp");
+    if (wp) { try { const fr = new FileReader(); fr.onload = () => { q("#mzWall").style.backgroundImage = `url(${fr.result})`; q("#mzWall").classList.add("img"); }; fr.readAsDataURL(wp.blob); } catch (e) {} }
+  };
+  libReady = loadLib();
+  const startIdx = () => { const i = lib.findIndex(p => p.id === cfg.start); return i >= 0 ? i : lib.length - 1; };
+  const importPhotos = async files => {
+    const list = [...files].filter(f => /^image\//.test(f.type) || /\.(jpe?g|png|webp|heic|heif)$/i.test(f.name)).slice(0, 700), prog = q("#mzImp");
+    let n = 0; for (const f of list) { n++; if (prog) prog.textContent = `Traitement ${n}/${list.length}…`; try { const row = await mzProcess(f); await mzPut("photos", row); } catch (e) {} }
+    lib.forEach(p => p.img.close && p.img.close()); await loadLib(); if (armed) armed.m = null; galBuilt = false; if (prog) prog.textContent = ""; menuDraw();
+  };
+
+  /* ---------- écrans ---------- */
+  const scr = { home: "#mzHome", notes: "#mzNotes", edit: "#mzEdit", gal: "#mzGal", view: "#mzView" };
+  const show = n => { cur = n; for (const [k, s] of Object.entries(scr)) q(s).hidden = k !== n; q("#mzHbar").hidden = false; q("#mzHbar").classList.toggle("lt", n === "home"); ov.classList.toggle("mz-homeon", n === "home"); };
+  const goHome = () => { if (V) closeView(true); flushEdit(); show("home"); };
+  q("#mzHbar").onclick = goHome;
+  let sw = null; q("#mzHbar").addEventListener("pointerdown", e => { sw = e.clientY; }); q("#mzHbar").addEventListener("pointerup", e => { if (sw !== null && sw - e.clientY > 30) goHome(); sw = null; });
+  q("#mzHome").onclick = e => { const b = e.target.closest("[data-go]"); if (!b) return; if (b.dataset.go === "notes") { drawNotes(); show("notes"); } else openGallery(); };
+  const clock = () => { const t = new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }); q("#mzTime").textContent = t; };
+  const barApply = () => { q("#mzSbar").hidden = !cfg.bar; clock(); };
+  const clockT = setInterval(clock, 20000); barApply();
+
+  /* --- Notes --- */
+  const drawNotes = () => {
+    if (sysOf() === "and") {
+      const cards = [...notes.map(n => [n.title, "", true]), ["Liste de courses", "Lait\nŒufs\nPain\nCafé"], ["Idées cadeaux", "Livre de cuisine\nCasque audio"], ["Rendez-vous", "Dentiste mardi 10 h"], ["Mot de passe wifi", "Voir le routeur"]];
+      q("#mzNotes").innerHTML = `<div class="mz-ksearch"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Rechercher dans vos notes</span><svg viewBox="0 0 24 24"><rect x="4" y="5" width="7" height="14" rx="1.500" fill="none" stroke="currentColor" stroke-width="1.800"/><rect x="13" y="5" width="7" height="8" rx="1.500" fill="none" stroke="currentColor" stroke-width="1.800"/></svg><i class="mz-av">D</i></div>
+        <div class="mz-kcards">${cards.map(c => `<div class="mz-kc"><b>${esc(c[0] || "Nouvelle note")}</b>${c[1] ? `<p>${esc(c[1]).replace(/\n/g, "<br>")}</p>` : ""}</div>`).join("")}</div>
+        <div class="mz-kbot"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.800"/><path d="M8 12l3 3 5-6" fill="none" stroke="currentColor" stroke-width="1.800"/></svg><svg viewBox="0 0 24 24"><path d="M5 19c0-4 3-5 5-7l5-6 3 3-6 5c-2 2-3 5-7 5z" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.800"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" stroke="currentColor" stroke-width="1.800" fill="none"/></svg><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.800"/><circle cx="9" cy="10" r="1.500" fill="currentColor"/><path d="M5 17l5-4 3 3 3-2 3 3" fill="none" stroke="currentColor" stroke-width="1.800"/></svg><button type="button" id="mzCompose" aria-label="Nouvelle note"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/></svg></button></div>`;
+    } else {
+      const rows = [...notes.map(n => [n.title, n.when, true]), ["Liste de courses", "Hier", false], ["Idées cadeaux", "Lundi", false], ["Rendez-vous", "12/12/2026", false]];
+      q("#mzNotes").innerHTML = `<div class="mz-ntop"><span class="mz-link">‹ Dossiers</span><span class="mz-link">Modifier</span></div><h1>Notes</h1><div class="mz-nsearch">Rechercher</div>
+      <div class="mz-ngroup">Aujourd’hui</div><div class="mz-nlist">${rows.map(r => `<div class="mz-nrow"><b>${esc(r[0] || "Nouvelle note")}</b><span>${esc(r[1])}</span></div>`).join("")}</div>
+      <div class="mz-nbot"><span>${rows.length} notes</span><button type="button" id="mzCompose" aria-label="Nouvelle note"><svg viewBox="0 0 24 24"><path d="M5 19l1-4L16 5l3 3L9 18z" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/></svg></button></div>`;
+    }
+    q("#mzCompose").onclick = openEdit;
+  };
+  const captureEdit = () => { const v = ((q("#mzTa") && q("#mzTa").value.trim()) || (q("#mzTi") && q("#mzTi").value.trim()) || (q("#mzTa") ? "" : editVal)).trim(); editVal = v; if (v && mzNorm(v) !== lastRaw) { lastRaw = mzNorm(v); arm(v); } };
+  const openEdit = () => {
+    editVal = ""; const A = sysOf() === "and";
+    q("#mzEdit").innerHTML = A
+      ? `<div class="mz-ktop"><button type="button" class="mz-link" id="mzEBack" aria-label="Retour">${svgI.arr}</button><span><svg viewBox="0 0 24 24"><path d="M9 4h6l-1 6 3 3v2H7v-2l3-3z M12 15v5" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24"><path d="M12 4a5 5 0 0 0-5 5v4l-2 3h14l-2-3V9a5 5 0 0 0-5-5zM10 19a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.700"/></svg><svg viewBox="0 0 24 24"><path d="M4 7h16v3H4zM6 10v9h12v-9M10 14h4" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linejoin="round"/></svg></span></div><input id="mzTi" class="mz-kti" type="text" placeholder="Titre" autocomplete="off" spellcheck="false"><textarea id="mzTa" class="mz-kta" rows="6" placeholder="Note" autocapitalize="sentences" spellcheck="false" aria-label="Note"></textarea><div class="mz-kfoot">Modifié à ${new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}</div>`
+      : `<div class="mz-ntop"><button type="button" class="mz-link" id="mzEBack">‹ Notes</button><button type="button" class="mz-link b" id="mzEDone">Terminé</button></div><div class="mz-edate">${esc(dateStr())}</div><textarea id="mzTa" rows="6" autocapitalize="words" spellcheck="false" aria-label="Note"></textarea>`;
+    show("edit"); const ta = q("#mzTa"); setTimeout(() => ta.focus(), 120);
+    const inp = () => { clearTimeout(editTimer); editTimer = setTimeout(captureEdit, 2200); }; ta.oninput = inp; if (q("#mzTi")) q("#mzTi").oninput = inp;
+    qa("#mzEDone,#mzEBack").forEach(b => { b.onclick = () => { flushEdit(true); drawNotes(); show("notes"); }; });
+  };
+  const flushEdit = save => { clearTimeout(editTimer); if (cur !== "edit" || !q("#mzTa")) return; captureEdit(); if (save && editVal) notes.unshift({ title: ((q("#mzTi") && q("#mzTi").value.trim()) || editVal.split("\n")[0]).slice(0, 40), when: new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }) }); };
+
+  /* --- galerie --- */
+  let galBuilt = false, galIo = null;
+  const openGallery = async () => {
+    await libReady; if (!galBuilt) buildGallery(); show("gal"); const sc = q("#mzGal .mz-gscroll"); if (sc) sc.scrollTop = sysOf() === "and" ? 0 : sc.scrollHeight;
+  };
+  const dayHeads = () => { const out = ["Aujourd’hui", "Hier"], d = new Date(); let off = 1; for (let i = 0; i < 80; i++) { off += 2 + ((i * 5 + 3) % 6); const x = new Date(d.getTime() - off * 86400000); out.push(x.toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short" }).replace(/^./, c => c.toLowerCase())); } return out; };
+  const buildGallery = () => {
+    galBuilt = true; const s = sysOf(), tabs = T[s].tabs, si = startIdx(), A = s === "and";
+    let order = lib.map((p, i) => i).filter(i => i !== si); if (A) { order.reverse(); if (si >= 0) order.unshift(si); } else if (si >= 0) order.push(si);
+    const tabIc = '<svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.700"/></svg>';
+    const aTab = [`<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2.500" fill="currentColor"/><circle cx="9" cy="10" r="1.600" fill="var(--pill)"/><path d="M5 18l5-5 3 3 2-2 4 4z" fill="var(--pill)"/></svg>`, `<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.800"/><path d="M4 14h4l1 2h6l1-2h4" fill="none" stroke="currentColor" stroke-width="1.800"/></svg>`];
+    let cells = "";
+    if (A) { const heads = dayHeads(), sizes = [9, 12, 6, 15, 12, 9, 18]; let k = 0, h = 0; for (let n = 0; n < order.length;) { cells += `<div class="mz-gh">${esc(heads[h])}<i></i></div>`; const sz = sizes[h % sizes.length]; h++; for (let j = 0; j < sz && n < order.length; j++, n++) cells += `<button type="button" class="mz-gc" data-i="${order[n]}" aria-label="Photo"><canvas width="112" height="112"></canvas></button>`; } }
+    else cells = order.map(i => `<button type="button" class="mz-gc" data-i="${i}" aria-label="Photo"><canvas width="112" height="112"></canvas></button>`).join("");
+    q("#mzGal").innerHTML = `<div class="mz-gscroll">${A ? `<div class="mz-gsearch"><span>Rechercher dans Photos</span><i class="mz-av">D</i></div>` : `<div class="mz-gtitle"><b>${T.ios.title}</b><span class="mz-link">Sélectionner</span></div>`}
+      <div class="mz-grid ${s}" id="mzGrid">${cells}</div>
+      ${lib.length ? "" : `<div class="mz-gempty">Aucune photo<br><small>Importe tes photos dans les réglages.</small></div>`}</div>
+      ${s === "ios" ? `<div class="mz-seg"><span>Années</span><span>Mois</span><span>Jours</span><b>Toutes</b></div>` : ""}
+      <div class="mz-tabs">${tabs.map((t, k) => `<div class="${k === 0 ? "on" : ""}">${A ? `<em>${aTab[k]}</em>` : tabIc}<span>${t}</span></div>`).join("")}</div>`;
+    if (galIo) galIo.disconnect();
+    galIo = new IntersectionObserver(es => es.forEach(en => { if (!en.isIntersecting) return; const c = en.target.firstChild, p = lib[+en.target.dataset.i]; galIo.unobserve(en.target); if (!p) return; const x = c.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(p.img, 0, (MZ_H - MZ_W) / 2, MZ_W, MZ_W, 0, 0, 112, 112); }), { root: q("#mzGal .mz-gscroll"), rootMargin: "300px" });
+    qa("#mzGrid .mz-gc").forEach(b => galIo.observe(b));
+    q("#mzGrid").onclick = e => { const b = e.target.closest(".mz-gc"); if (b) openView(+b.dataset.i); };
+  };
+
+  /* --- visionneuse : zoom continu, la mosaïque apparaît en dézoomant --- */
+  const cv = q("#mzC"), ctx = cv.getContext("2d");
+  const sm = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  const geom = () => {
+    const m = V.m, N = m ? m.N : 1, cc = m ? m.cc : 0;
+    const g = V.alpha > 0 && m ? { x0: -cc, x1: N - cc, y0: -cc * MZ_HC, y1: (N - cc) * MZ_HC } : { x0: 0, x1: 1, y0: 0, y1: MZ_HC };
+    return g;
+  };
+  const clampU = () => {
+    const g = geom(), z = Math.max(V.z, V.z0), hw = W / (2 * z), hh = H / (2 * z);
+    V.ux = g.x1 - g.x0 <= 2 * hw ? (g.x0 + g.x1) / 2 : Math.max(g.x0 + hw, Math.min(g.x1 - hw, V.ux));
+    V.uy = g.y1 - g.y0 <= 2 * hh ? (g.y0 + g.y1) / 2 : Math.max(g.y0 + hh, Math.min(g.y1 - hh, V.uy));
+  };
+  const eff = z => { const t = V.m ? sm(0, 1, (z - V.zmin) / Math.max(1e-6, V.z0 - V.zmin)) : 1; return { cx: 0.5 + (V.ux - 0.5) * t, cy: MZ_HC / 2 + (V.uy - MZ_HC / 2) * t }; };
+  const setZ = (nz, fx, fy) => {
+    nz = Math.max(V.zmin, Math.min(V.zmax, nz)); const e = eff(V.z);
+    if (nz >= V.z0 && fx !== undefined) { const wx = e.cx + (fx - W / 2) / V.z, wy = e.cy + (fy - H / 2) / V.z; V.ux = wx - (fx - W / 2) / nz; V.uy = wy - (fy - H / 2) / nz; }
+    else if (nz >= V.z0 && V.z < V.z0) { V.ux = e.cx; V.uy = e.cy; }
+    V.z = nz; clampU(); req();
+  };
+  const req = () => { if (V && !V.raf) V.raf = requestAnimationFrame(draw); };
+  const bgCol = () => getComputedStyle(ov).getPropertyValue("--bg").trim() || "#000";
+  function draw() {
+    if (!V) return; V.raf = 0;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = V.bg; ctx.fillRect(0, 0, W, H);
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
+    const m = V.m, z = V.z, e = eff(z), hc = z * MZ_HC;
+    if (m && V.z0 > V.zmin) { const a = sm(0, 1, (V.z0 * 0.995 - z) / (V.z0 * 0.07)); if (a > V.alpha) { V.alpha = a; if (a > 0) clampU(); } }
+    const X = c => Math.round(W / 2 + (c - e.cx) * z), Y = r => Math.round(H / 2 + (r * MZ_HC - e.cy) * z);
+    const tint = Math.max(cfg.tint / 100, V.tmin) * (1 - sm(50, 160, z));
+    const drawCell = (c, r, p, gray, al) => {
+      const x0 = X(c), x1 = X(c + 1), y0 = Y(r), y1 = Y(r + 1); if (x1 < 0 || x0 > W || y1 < 0 || y0 > H) return;
+      ctx.globalAlpha = al; ctx.drawImage(z >= 60 ? p.img : p.sm, x0, y0, x1 - x0, y1 - y0);
+      if (tint > 0.01 && gray >= 0) { ctx.globalAlpha = al * tint; ctx.fillStyle = `rgb(${gray},${gray},${gray})`; ctx.fillRect(x0, y0, x1 - x0, y1 - y0); }
+    };
+    if (m && V.alpha > 0) {
+      const N = m.N, cc = m.cc, hw = W / (2 * z) + 1, hh = H / (2 * z * MZ_HC) + 1;
+      const c0 = Math.max(0, Math.floor(e.cx - hw + cc)), c1 = Math.min(N - 1, Math.ceil(e.cx + hw + cc)), r0 = Math.max(0, Math.floor(e.cy / MZ_HC - hh + cc)), r1 = Math.min(N - 1, Math.ceil(e.cy / MZ_HC + hh + cc));
+      for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) { if (r === cc && c === cc) continue; drawCell(c - cc, r - cc, lib[m.cells[r * N + c]], m.gray[r * N + c], V.alpha); }
+    }
+    // la photo d'ouverture, au centre : en grand format quand elle est affichée en grand
+    const x0 = X(0), x1 = X(1), y0 = Y(0), y1 = Y(1);
+    ctx.globalAlpha = 1; ctx.drawImage(z >= 90 && V.full ? V.full : lib[V.idx].img, x0, y0, x1 - x0, y1 - y0);
+    if (m && tint > 0.01) { ctx.globalAlpha = tint * V.alpha; ctx.fillStyle = `rgb(${m.gray[m.cc * m.N + m.cc]},${m.gray[m.cc * m.N + m.cc]},${m.gray[m.cc * m.N + m.cc]})`; ctx.fillRect(x0, y0, x1 - x0, y1 - y0); }
+    ctx.globalAlpha = 1;
+    const atRest = Math.abs(z - V.z0) < 0.5 && !V.touch; q("#mzVTop").classList.toggle("off", !(atRest && V.chrome)); q("#mzVBot").classList.toggle("off", !(atRest && V.chrome));
+  }
+  const viewResize = () => {
+    cv.width = W * dpr; cv.height = H * dpr; const old = V.z0; V.z0 = Math.min(W, H / MZ_HC); const N = V.m ? V.m.N : 1;
+    V.zmin = V.m ? Math.min(W / N, H / (N * MZ_HC)) * 0.97 : V.z0; V.zmax = V.z0 * 5; V.z = old ? Math.max(V.zmin, Math.min(V.zmax, V.z * V.z0 / old)) : V.z0; clampU(); req();
+  };
+  const openView = async i => {
+    await libReady; const p = lib[i]; if (!p) return;
+    let full = null; try { full = await createImageBitmap(p.f); } catch (e) {}
+    let m = null;
+    if (armed) { const N = gridN(armed.kind); if (!armed.m || armed.m.N !== N) armed.m = mzBuild(armed.target, N, lib); m = { N: armed.m.N, cc: armed.m.cc, gray: armed.m.gray, cells: armed.m.cells.slice() }; m.cells[m.cc * m.N + m.cc] = i; }
+    V = { idx: i, full, m, tmin: armed && armed.kind === "text" ? 0.6 : 0, z: 1, z0: 1, zmin: 1, zmax: 5, ux: 0.5, uy: MZ_HC / 2, alpha: 0, raf: 0, chrome: true, touch: false, bg: bgCol() };
+    chrome();
+    show("view"); sizeAll(); V.z = V.z0; viewResize(); req();
+  };
+  const closeView = quiet => { if (!V) return; cancelAnimationFrame(V.raf); if (V.full && V.full.close) V.full.close(); V = null; if (!quiet) { show("gal"); } };
+  q("#mzVTop").addEventListener("click", e => { if (e.target.closest("#mzVBack")) closeView(); });
+  const P = new Map(); let pinch = null, moved = false, tapAt = 0, tapXY = null, tapTimer = 0, p0 = null;
+  cv.addEventListener("pointerdown", e => {
+    if (!V) return; try { cv.setPointerCapture(e.pointerId); } catch (er) {} P.set(e.pointerId, { x: e.clientX, y: e.clientY }); V.touch = true;
+    if (P.size === 1) { moved = false; p0 = { x: e.clientX, y: e.clientY, t: performance.now() }; }
+    else { moved = true; const [a, b] = [...P.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, cx: (a.x + b.x) / 2, cy: (a.y + b.y) / 2 }; }
+    req();
+  });
+  cv.addEventListener("pointermove", e => {
+    const p = P.get(e.pointerId); if (!p || !V) return; const px = p.x, py = p.y; p.x = e.clientX; p.y = e.clientY;
+    if (P.size === 1) { if (!moved && Math.hypot(e.clientX - p0.x, e.clientY - p0.y) < 8) return; moved = true; if (V.z >= V.z0 * 1.001 || V.alpha >= 1) { V.ux -= (p.x - px) / V.z; V.uy -= (p.y - py) / V.z; clampU(); req(); } }
+    else if (pinch) { const [a, b] = [...P.values()], d = Math.hypot(a.x - b.x, a.y - b.y) || 1, cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2; setZ(V.z * d / pinch.d, cx, cy); if (V.z >= V.z0) { V.ux -= (cx - pinch.cx) / V.z; V.uy -= (cy - pinch.cy) / V.z; clampU(); } pinch = { d, cx, cy }; req(); }
+  });
+  const pup = e => {
+    if (!P.has(e.pointerId) || !V) return; P.delete(e.pointerId); pinch = null; if (P.size) return; V.touch = false;
+    if (!moved && e.type === "pointerup" && performance.now() - p0.t < 450) {
+      const now = performance.now();
+      if (now - tapAt < 320 && tapXY && Math.hypot(e.clientX - tapXY.x, e.clientY - tapXY.y) < 40) { clearTimeout(tapTimer); tapAt = 0; if (V.z < V.z0 * 1.5) setZ(V.z0 * 2.5, e.clientX, e.clientY); else setZ(V.z0); }
+      else { tapAt = now; tapXY = { x: e.clientX, y: e.clientY }; clearTimeout(tapTimer); tapTimer = setTimeout(() => { if (V) { V.chrome = !V.chrome; req(); } }, 330); }
+    }
+    req();
+  };
+  cv.addEventListener("pointerup", pup); cv.addEventListener("pointercancel", pup);
+  cv.addEventListener("wheel", e => { if (!V) return; e.preventDefault(); setZ(V.z * Math.exp(-e.deltaY * 0.0022), e.clientX, e.clientY); }, { passive: false });
+  let sy0 = null; const sl = q("#mzSlide"); // curseur invisible de secours : bord droit de l'écran, glisser vers le bas = dézoomer
+  sl.addEventListener("pointerdown", e => { sy0 = e.clientY; try { sl.setPointerCapture(e.pointerId); } catch (er) {} if (V) { V.touch = true; req(); } });
+  sl.addEventListener("pointermove", e => { if (sy0 === null || !V) return; setZ(V.z * Math.exp(-(e.clientY - sy0) * 0.006)); sy0 = e.clientY; });
+  const slUp = () => { sy0 = null; if (V) { V.touch = false; req(); } }; sl.addEventListener("pointerup", slUp); sl.addEventListener("pointercancel", slUp);
+
+  /* ---------- armer le tour ---------- */
+  const gridN = kind => kind === "text" ? Math.max(51, MZ_GRID[cfg.grid]) : MZ_GRID[cfg.grid]; // le mot a besoin d'une grille plus fine
+  const arm = async raw => {
+    const text = mzClean(raw); if (!text) return; const tok = ++armTok;
+    await libReady; if (!lib.length) { signal("err"); return; }
+    let res = null; try { res = await mzResolve(text, customRows, cfg.lang); } catch (e) {}
+    if (tok !== armTok || !res) return;
+    armed = { name: res.name, kind: res.kind, target: res.target, m: null, why: res.why || "" };
+    try { armed.m = mzBuild(res.target, gridN(res.kind), lib); } catch (e) {}
+    signal(res.kind); if (!q("#mzMenu").hidden) menuDraw();
+  };
+  const reset = () => { armTok++; armed = null; lastRaw = ""; notes = []; editVal = ""; stopVoice(); q("#mzSec").hidden = true; if (V) closeView(true); show("home"); peekUpd(); if (!q("#mzMenu").hidden) menuDraw(); };
+
+  /* ---------- coins secrets ---------- */
+  const multi = (el, n, fn) => { let c = 0, t = 0; el.addEventListener("click", () => { c++; clearTimeout(t); if (c >= n) { c = 0; fn(); return; } t = setTimeout(() => { c = 0; }, 520); }); };
+  multi(q("#mzTL"), 2, () => openMenu());
+  multi(q("#mzTR"), 3, () => { const s = q("#mzSec"); s.hidden = false; q("#mzSecIn").value = ""; q("#mzSecIn").focus(); });
+  multi(q("#mzBR"), 2, reset);
+  const secDone = () => { const v = q("#mzSecIn").value.trim(); q("#mzSec").hidden = true; q("#mzSecIn").blur(); if (v) { lastRaw = mzNorm(v); arm(v); } };
+  q("#mzSecOk").onclick = secDone; q("#mzSecIn").onkeydown = e => { if (e.key === "Enter") secDone(); if (e.key === "Escape") { q("#mzSec").hidden = true; } };
+  let vT = 0; const bl = q("#mzBL");
+  bl.addEventListener("pointerdown", () => { vT = setTimeout(() => { vT = 0; if (listening) stopVoice(); else startVoice(); }, 700); });
+  const blUp = () => { clearTimeout(vT); }; bl.addEventListener("pointerup", blUp); bl.addEventListener("pointerleave", blUp); bl.addEventListener("pointercancel", blUp);
+  const speech = t => {
+    const names = [...MZ_CELEBS, ...customRows.map(r => r.name)], words = mzClean(t).split(/\s+/).filter(Boolean); let best = null;
+    for (let n = Math.min(3, words.length); n >= 1; n--) for (let i = 0; i + n <= words.length; i++) { const cand = words.slice(i, i + n).join(" "), r = mzBestName(cand, names); if (r && r.d <= 0.24 && (!best || r.d < best.d)) best = r; }
+    let name = best && best.name; if (!name) { const m = /pens[ée]e? (?:à|a) (.+)$/i.exec(t); if (m) name = m[1]; }
+    if (name) { stopVoice(); lastRaw = mzNorm(name); arm(name); }
+  };
+  const startVoice = () => {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR) { signal("err"); return; }
+    try {
+      rec = new SR(); rec.lang = cfg.lang; rec.continuous = true; rec.interimResults = false;
+      rec.onresult = e => { speech(Array.from(e.results).slice(e.resultIndex).map(r => r[0].transcript).join(" ")); };
+      rec.onerror = () => {}; rec.onend = () => { if (listening) { try { rec.start(); } catch (e) {} } };
+      rec.start(); listening = true; buzz(20);
+    } catch (e) { listening = false; signal("err"); }
+  };
+  const stopVoice = () => { listening = false; try { rec && rec.stop(); } catch (e) {} rec = null; };
+
+  /* ---------- réglages cachés ---------- */
+  const openMenu = () => { menuDraw(); q("#mzMenu").hidden = false; };
+  const menuDraw = () => {
+    const m = q("#mzMenu"), seg = (id, key, opts) => `<div class="mz-row" id="${id}">${opts.map(o => `<button type="button" data-v="${o[0]}" aria-pressed="${cfg[key] === o[0]}">${o[1]}</button>`).join("")}</div>`;
+    const sidx = startIdx();
+    m.innerHTML = `<div class="mz-panel" role="dialog" aria-label="Réglages de Mozaic"><h2>Mozaic</h2>
+      <span class="mz-lb">Mes vraies photos (${lib.length})</span>
+      <div class="mz-row"><button type="button" id="mzImpB">Importer des photos</button><button type="button" id="mzClrB" class="q">Tout effacer</button></div><span class="mz-sel" id="mzImp"></span>
+      <p class="mz-help">Les photos restent sur cet appareil : seules des miniatures sont gardées dans le navigateur, rien n’est envoyé. Importe-en 100 à 500, en portrait de préférence (elles sont recadrées en 3:4).</p>
+      <span class="mz-lb">Photo de départ</span>
+      <div class="mz-pick" id="mzPick">${lib.map((p, i) => `<button type="button" data-i="${i}" aria-pressed="${i === sidx}"><canvas width="48" height="64"></canvas></button>`).join("") || '<span class="mz-sel">Importe d’abord des photos.</span>'}</div>
+      <span class="mz-lb">Portraits personnels (${customRows.length})</span>
+      <div class="mz-row"><button type="button" id="mzPoB">Importer des portraits</button><button type="button" id="mzPoC" class="q">Effacer</button></div>
+      <p class="mz-help">Le nom du fichier est le nom de la personne (par ex. « Jean Dupont.jpg »). Ces portraits passent avant la recherche en ligne.</p>
+      <span class="mz-lb" id="mzTintL">Teinte de la mosaïque : <b>${cfg.tint} %</b></span><div class="mz-row"><input type="range" id="mzTint" min="0" max="80" step="5" value="${cfg.tint}" style="flex:1;accent-color:#2b2b2b"></div>
+      <p class="mz-help">Plus la teinte est forte, plus le visage est lisible ; elle disparaît quand on zoome sur une photo.</p>
+      <span class="mz-lb">Taille de la mosaïque</span>${seg("mzGridS", "grid", [["s", "Petite"], ["m", "Moyenne"], ["l", "Grande"]])}
+      <span class="mz-lb">Interface (accueil, photos, notes)</span>${seg("mzStyleS", "style", [["auto", "Auto"], ["ios", "iPhone"], ["and", "Android"]])}
+      <span class="mz-lb">Thème</span>${seg("mzThemeS", "theme", [["auto", "Auto"], ["light", "Clair"], ["dark", "Sombre"]])}
+      <span class="mz-lb">Écran d’accueil</span>
+      <div class="mz-row"><button type="button" id="mzBarB" aria-pressed="${cfg.bar}">Fausse barre d’état</button><button type="button" id="mzWpB">Fond d’écran</button><button type="button" id="mzWpC" class="q">Retirer</button></div>
+      <span class="mz-lb">Signaux discrets</span>
+      <div class="mz-row"><button type="button" id="mzHapB" aria-pressed="${cfg.haptic}">Vibration</button><button type="button" id="mzPeekB" aria-pressed="${cfg.peek}">Petit point</button></div>
+      <p class="mz-help">Une vibration (ou un point) : portrait trouvé. Deux vibrations (ou deux points) : repli sur le mot en grosses lettres. Sur iPhone, le navigateur ne vibre pas : utilise le petit point.</p>
+      <span class="mz-lb">Langue de la voix</span>${seg("mzLangS", "lang", [["fr-FR", "Français"], ["en-US", "English"], ["es-ES", "Español"]])}
+      <span class="mz-lb">Essai</span>
+      <div class="mz-row"><input type="text" id="mzTest" placeholder="Nom à tester" style="flex:1;min-width:0"><button type="button" id="mzTestB">Armer</button><button type="button" id="mzDisB" class="q">Désarmer</button></div>
+      <div class="mz-row"><button type="button" id="mzNetB">Tester la connexion Wikipédia</button></div><span class="mz-sel" id="mzNetR"></span>
+      <span class="mz-sel" id="mzState">${armed ? `Armé sur « ${esc(armed.name)} » (${armed.kind === "text" ? "mot en grosses lettres" : "portrait"})${armed.kind === "text" && armed.why ? ` — cause : ${esc(armed.why)}${mzDiag.errs.length ? ` [${esc(mzDiag.errs.join(" ; "))}]` : ""}` : ""}` : "Pas armé."}</span>
+      <p class="mz-help">Gestes : double tap en haut à gauche = ce menu · triple tap en haut à droite = saisie secrète · appui long en bas à gauche = écoute vocale · double tap en bas à droite = tout remettre à zéro.</p>
+      <div class="mz-act"><button type="button" class="q" id="mzQuit">Quitter</button><button type="button" class="ok" id="mzOk">Fermer le menu</button></div></div>`;
+    const sv = () => mzSave(cfg), sel = (id, key, after) => { m.querySelector("#" + id).onclick = e => { const b = e.target.closest("[data-v]"); if (!b) return; cfg[key] = b.dataset.v; sv(); if (after) after(); menuDraw(); }; };
+    m.querySelector("#mzImpB").onclick = () => q("#mzFPh").click();
+    m.querySelector("#mzClrB").onclick = async () => { if (!confirm("Effacer toutes les photos mémorisées ?")) return; try { await mzClr("photos"); } catch (e) {} lib = []; cfg.start = null; sv(); armed = armed && (armed.m = null, armed); galBuilt = false; menuDraw(); };
+    m.querySelector("#mzPoB").onclick = () => q("#mzFPo").click();
+    m.querySelector("#mzPoC").onclick = async () => { try { for (const r of customRows) await mzDel("portraits", r.key); } catch (e) {} customRows = []; menuDraw(); };
+    m.querySelector("#mzTint").oninput = e => { cfg.tint = +e.target.value; sv(); m.querySelector("#mzTintL").innerHTML = `Teinte de la mosaïque : <b>${cfg.tint} %</b>`; if (V) req(); };
+    sel("mzGridS", "grid", () => { if (armed) armed.m = null; }); sel("mzStyleS", "style", () => restyle()); sel("mzThemeS", "theme", () => { look(); }); sel("mzLangS", "lang");
+    m.querySelector("#mzBarB").onclick = () => { cfg.bar = !cfg.bar; sv(); barApply(); menuDraw(); };
+    m.querySelector("#mzHapB").onclick = () => { cfg.haptic = !cfg.haptic; sv(); menuDraw(); }; m.querySelector("#mzPeekB").onclick = () => { cfg.peek = !cfg.peek; sv(); peekUpd(); menuDraw(); };
+    m.querySelector("#mzWpB").onclick = () => q("#mzFWp").click();
+    m.querySelector("#mzWpC").onclick = async () => { try { await mzDel("portraits", "__wp"); } catch (e) {} const w = q("#mzWall"); w.style.backgroundImage = ""; w.classList.remove("img"); };
+    m.querySelector("#mzTestB").onclick = () => { const v = m.querySelector("#mzTest").value.trim(); if (v) { lastRaw = mzNorm(v); arm(v); } };
+    m.querySelector("#mzNetB").onclick = async () => { const r = m.querySelector("#mzNetR"); r.textContent = "Test en cours…"; r.textContent = await mzNetTest(); };
+    m.querySelector("#mzDisB").onclick = () => { armTok++; armed = null; lastRaw = ""; peekUpd(); menuDraw(); };
+    m.querySelector("#mzOk").onclick = () => { m.hidden = true; }; m.querySelector("#mzQuit").onclick = () => close();
+    m.onclick = e => { if (e.target === m) m.hidden = true; };
+    m.querySelector("#mzPick").onclick = e => { const b = e.target.closest("[data-i]"); if (!b) return; cfg.start = lib[+b.dataset.i].id; sv(); galBuilt = false; menuDraw(); };
+    m.querySelectorAll("#mzPick button").forEach(b => { const p = lib[+b.dataset.i], c = b.firstChild; if (p) c.getContext("2d").drawImage(p.img, 0, 0, 48, 64); });
+  };
+  q("#mzFPh").onchange = e => { const f = [...e.target.files]; e.target.value = ""; if (f.length) importPhotos(f); };
+  q("#mzFPo").onchange = async e => {
+    const files = [...e.target.files]; e.target.value = "";
+    for (const f of files) { try { const name = f.name.replace(/\.[^.]+$/, "").replace(/[_\-]+/g, " ").trim(), bm = await mzDecode(f), c = mzCover(bm, bm.naturalWidth || bm.width, bm.naturalHeight || bm.height, 600, 800, 0.5, 0.4); await mzPut("portraits", { key: mzNorm(name), name, blob: await mzBlob(c, 0.88) }); } catch (er) {} }
+    customRows = (await mzAll("portraits")).filter(r => r.key !== "__wp"); menuDraw();
+  };
+  q("#mzFWp").onchange = async e => {
+    const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+    try { const bm = await mzDecode(f), c = mzCover(bm, bm.naturalWidth || bm.width, bm.naturalHeight || bm.height, 720, 1560), b = await mzBlob(c, 0.85); await mzPut("portraits", { key: "__wp", blob: b }); const fr = new FileReader(); fr.onload = () => { q("#mzWall").style.backgroundImage = `url(${fr.result})`; q("#mzWall").classList.add("img"); }; fr.readAsDataURL(b); } catch (er) {}
+  };
+
+  /* ---------- fin ---------- */
+  const onKey = e => { if (e.key === "Escape") { if (!q("#mzMenu").hidden) q("#mzMenu").hidden = true; else if (!q("#mzSec").hidden) q("#mzSec").hidden = true; else if (cur === "view") closeView(); } };
+  document.addEventListener("keydown", onKey);
+  const onRes = () => { sizeAll(); }; window.addEventListener("resize", onRes);
+  const mq = window.matchMedia && matchMedia("(prefers-color-scheme: dark)"), onMq = () => look(); try { mq && mq.addEventListener("change", onMq); } catch (e) {}
+  const close = () => { clearInterval(clockT); clearTimeout(editTimer); stopVoice(); armTok++; if (V) closeView(true); lib.forEach(p => { try { p.img.close(); } catch (e) {} }); window.removeEventListener("resize", onRes); document.removeEventListener("keydown", onKey); try { mq && mq.removeEventListener("change", onMq); } catch (e) {} try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) {} ov.remove(); document.body.classList.remove("moz-on"); };
+  look(); buildHome(); chrome(); sizeAll(); show("home");
+}
+
+
+$("#go").onclick=()=>openMozaic();
+</script></body></html>
